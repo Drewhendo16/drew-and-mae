@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-style="eve"><head><meta charset="utf-8">
+<html lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drew &amp; Mae</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
@@ -51,7 +51,7 @@ section{display:none}section.on{display:block}
 .pol .pp{aspect-ratio:1/1.08;background:#ccc center 25%/cover no-repeat;transition:background-image .4s ease}
 .pol figcaption{font-family:"Caveat",cursive;font-size:27px;line-height:1;color:#25352a;text-align:center;padding:14px 6px 18px}
 .pol.front{z-index:2;cursor:pointer}
-.pol.front::before{content:"";position:absolute;left:50%;top:-14px;width:96px;height:28px;margin-left:-48px;background:color-mix(in srgb,var(--yel,#f8e8a6) 80%,transparent);transform:rotate(-4deg);box-shadow:0 1px 3px #0003;z-index:3}
+.pol.front::before{content:"";position:absolute;left:50%;top:-14px;width:96px;height:28px;margin-left:-48px;background:var(--tape,color-mix(in srgb,var(--yel,#f8e8a6) 80%,transparent));transform:rotate(-4deg);box-shadow:0 1px 3px #0003;z-index:3}
 .pol.back{position:absolute;inset:0;z-index:1;transform:rotate(var(--r2,6deg)) translate(var(--bx,14px),6px);filter:brightness(.82)}
 .pol.back figcaption{color:transparent}
 .stk:hover .pol.front,.pol.front:focus-visible{transform:rotate(0deg) scale(1.03)}
@@ -203,11 +203,50 @@ html[data-style="eve"] .ch .mut,html[data-style="eve"] .since span{text-transfor
 .paper .rpdf{display:inline-block;margin:0 10px 16px 0;color:#1e2a20}
 .paper .ract{display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #1e2a2022;padding-top:14px;margin-top:10px}
 .paper .ract button{color:#1e2a20;border-color:#1e2a2066;background:transparent}
+/* ===== color combinations ===== */
+html:root[data-style="eve"][data-pal="embutter"]{--bg:#1c4430;--ink:#f4f2ee;--mut:#b7c6ba;--line:#f4f2ee26;--card:#24563c;--acc:#f8e8a6;--onacc:#1c4430;--mint:#f4f2ee;--yel:#f8e8a6;color-scheme:dark}
+html:root[data-style="eve"][data-pal="emhoney"]{--bg:#1c4430;--ink:#f4f2ee;--mut:#b7c6ba;--line:#f4f2ee26;--card:#24563c;--acc:#e9b949;--onacc:#1c4430;--mint:#f4f2ee;--yel:#e9b949;color-scheme:dark}
+html:root[data-style="eve"][data-pal="emlemon"]{--bg:#1c4430;--ink:#f4f2ee;--mut:#b7c6ba;--line:#f4f2ee26;--card:#24563c;--acc:#f4ef9e;--onacc:#1c4430;--mint:#f4f2ee;--yel:#f4ef9e;color-scheme:dark}
+html:root[data-style="eve"][data-pal="emchamp"]{--bg:#1c4430;--ink:#f4f2ee;--mut:#b7c6ba;--line:#f4f2ee26;--card:#24563c;--acc:#e8d6a8;--onacc:#1c4430;--mint:#f4f2ee;--yel:#e8d6a8;color-scheme:dark}
+
+html:root[data-style="eve"][data-pal="emgold"]{--bg:#1c4430;--ink:#f4f2ee;--mut:#b7c6ba;--line:#f4f2ee26;--card:#24563c;--acc:#e3d79a;--onacc:#1c4430;--mint:#f4f2ee;--yel:#d2bd55;color-scheme:dark}
+html:root[data-style="eve"][data-pal="redcloud"]{--bg:#4d1620;--ink:#f4f2ee;--mut:#c9bfc1;--line:#f4f2ee26;--card:#5e1e2a;--acc:#b3c0c7;--onacc:#4d1620;--mint:#f4f2ee;--yel:#aebbc2;color-scheme:dark}
+html:root[data-style="eve"][data-pal="emred"]{--bg:#1c4430;--ink:#f4f2ee;--mut:#b7c6ba;--line:#f4f2ee26;--card:#5a1a26;--acc:#d2bd55;--onacc:#1c4430;--mint:#f4f2ee;--yel:#d2bd55;color-scheme:dark}
+html[data-style="eve"][data-pal="emred"] nav a.on,html[data-style="eve"][data-pal="emred"] .pills button.on{background:#7a2232;border-color:#7a2232;color:#f4f2ee;text-decoration:none}
+html[data-style="eve"][data-pal="emred"] .tiles a{border-color:#9aa8b0}
+html[data-style="eve"][data-pal="emred"][data-frame="polaroid"] #home .hero .ph::after{color:#7a2232}
+html[data-style="eve"][data-pal="emred"][data-frame="arch"] #home .hero .ph{border-color:#7a2232;outline-color:#d2bd55}
+html[data-style="eve"][data-pal="emred"][data-frame="mat"] #home .hero .ph{outline-color:#4d1620;box-shadow:0 0 0 8px #4d1620,0 24px 44px #0009,inset 0 2px 8px #0005}
+html[data-style="eve"][data-pal="emred"] .strip{border-color:#7a2232}
+html:root[data-style="eve"][data-pal="sail"]{--bg:#f3f1ec;--ink:#4d1620;--mut:#6b787f;--line:#4d162022;--card:#e4e8ea;--acc:#1c4430;--onacc:#f3f1ec;--mint:#4d1620;--yel:#1f5a3a;color-scheme:light}
+html[data-style="eve"][data-pal="sail"] h1 .s,html[data-style="eve"][data-pal="sail"] h2 .s{color:#1f5a3a}
+html[data-style="eve"][data-pal="sail"] .hero .ph{outline-color:#4d162055}
+/* ===== home photo frames ===== */
+#home .hero .ph{position:relative;background-origin:padding-box;background-clip:padding-box}
+html[data-style="eve"][data-frame="polaroid"] #home .hero .ph{border:12px solid #fbf8ee;border-bottom-width:52px;outline:0;border-radius:2px;box-shadow:0 20px 40px #0008,0 3px 8px #0006;transform:rotate(-3deg)}
+html[data-style="eve"][data-frame="polaroid"] #home .hero .ph.b{transform:rotate(2.5deg)}
+html[data-style="eve"][data-frame="polaroid"] #home .hero .ph::before{content:"";position:absolute;left:50%;top:-26px;width:96px;height:28px;margin-left:-48px;background:var(--tape,color-mix(in srgb,var(--yel) 75%,transparent));transform:rotate(-4deg);box-shadow:0 1px 3px #0003}
+html[data-style="eve"][data-frame="polaroid"] #home .hero .ph::after{content:none;position:absolute;left:0;right:0;bottom:-44px;text-align:center;font-family:"Caveat",cursive;font-size:28px;color:#25352a}
+html[data-style="eve"][data-frame="mat"] #home .hero .ph{border:clamp(14px,2.4vw,24px) solid #f4f2ee;outline:7px solid #2b1d14;outline-offset:0;border-radius:0;box-shadow:0 0 0 8px #2b1d14,0 24px 44px #0009,inset 0 2px 8px #0005}
+html[data-style="eve"][data-frame="gold"] #home .hero .ph{border:12px solid transparent;border-image:linear-gradient(135deg,#7d621b,#e9d47c 25%,#9a7a22 50%,#f2e4a6 75%,#7d621b) 1;outline:0;border-radius:0;box-shadow:inset 0 0 0 2px #0007,0 20px 40px #0008}
+html[data-style="eve"][data-frame="arch"] #home .hero .ph{border:3px solid var(--yel);outline:1px solid var(--yel);outline-offset:9px;border-radius:999px 999px 6px 6px;box-shadow:0 20px 40px #0006}
+html[data-style="eve"][data-frame="arch"] #home .hero .ph.b{aspect-ratio:4/5}
+@media(max-width:640px){html[data-style="eve"][data-frame="polaroid"] #home .hero .ph.b{margin-top:30px}}
+/* home tiles: four across, then recipes and love notes centered under letters and lists */
+#home .tiles{grid-template-columns:repeat(4,1fr);margin-top:56px}
+#home .tiles a:nth-child(5){grid-column:2}#home .tiles a:nth-child(6){grid-column:3}
+@media(max-width:640px){#home .tiles{grid-template-columns:1fr 1fr}#home .tiles a:nth-child(5),#home .tiles a:nth-child(6){grid-column:auto}}
+.since label{display:none}
+.rc summary .rsum{display:flex;align-items:center;gap:12px;min-width:0}
+.rc summary .rthumb{width:46px;height:46px;border-radius:4px;object-fit:cover;flex:none;background:var(--card)}
+.rc .rimg{display:block;width:min(100%,520px);height:auto;border-radius:4px;margin:14px 0 4px;background:var(--card)}
+.rc .rlink{display:inline-block;margin:12px 0 2px;color:var(--yel,var(--acc));text-underline-offset:4px}
+:root{--tape:#aebbc2d9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
 #gate[hidden]{display:none}
 #gate .gbox{width:min(400px,100%);text-align:center;padding:16px 0}
 #gate .gpol{width:min(250px,64vw);margin:0 auto 26px;background:#fbf8ee;padding:12px 12px 0;transform:rotate(-3deg);box-shadow:0 22px 44px #000a;position:relative}
-#gate .gpol::before{content:"";position:absolute;left:50%;top:-13px;width:90px;height:26px;margin-left:-45px;background:#f8e8a6cc;transform:rotate(4deg)}
+#gate .gpol::before{content:"";position:absolute;left:50%;top:-13px;width:90px;height:26px;margin-left:-45px;background:var(--tape,#f8e8a6cc);transform:rotate(4deg)}
 #gate .gpol .pp{aspect-ratio:1/1.08;background:#2a3a2e center 25%/cover no-repeat}
 #gate .gpol figcaption{font-family:"Caveat",cursive;font-size:26px;color:#25352a;padding:10px 0 14px}
 #gate h1{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(56px,14vw,96px);line-height:.95;margin:0 0 14px;color:#eee8d6}
@@ -228,9 +267,9 @@ html[data-style="eve"] .ch .mut,html[data-style="eve"] .since span{text-transfor
 
 <section id="home">
  <div id="scat" aria-hidden="true"></div>
- <h1>THIS IS <span class="s">our HQ</span></h1>
+ <h1>Drew <span class="s">&amp;</span> Mae</h1>
  <div class="hero"><div class="ph" id="p1"></div><div class="ph b" id="p2"></div></div>
- <div class="strip" aria-hidden="true"><div id="mq"></div></div>
+ 
  <div class="tiles" id="tiles"></div>
 </section>
 
@@ -275,6 +314,7 @@ html[data-style="eve"] .ch .mut,html[data-style="eve"] .since span{text-transfor
  <div class="pills" id="gof"></div>
  <form class="fm" id="gofm"><input type="text" id="got" placeholder="A topic to geek out about" required><select id="gow" aria-label="Whose geek out is it"><option>Mae</option><option>Drew</option></select><textarea id="gon" rows="2" placeholder="Notes, links, or the best part (optional)"></textarea><button>Add topic</button></form>
  <div id="gol"></div>
+ <div class="jar"><button id="pickgo">Pick a topic</button><div class="note s" id="gopick" aria-live="polite">Not sure what to geek out about? Let the list choose.</div></div>
 </section>
 
 <section id="schedule">
@@ -298,7 +338,7 @@ html[data-style="eve"] .ch .mut,html[data-style="eve"] .since span{text-transfor
  <h2>Recipes</h2>
  <p class="mut">Things we’ve cooked and baked together, and things we want to try.</p>
  <div class="pills" id="rfl"></div>
- <form class="fm" id="rform"><input type="text" id="rn" placeholder="Recipe name" required><select id="rk" aria-label="Type"><option>Cook</option><option>Bake</option></select><select id="rs" aria-label="Status"><option value="0">Want to try</option><option value="1">We’ve made it</option></select><textarea id="ri" rows="3" placeholder="Ingredients, one per line"></textarea><textarea id="rm" rows="3" placeholder="Steps or notes"></textarea><button>Add recipe</button></form>
+ <form class="fm" id="rform"><input type="text" id="rn" placeholder="Recipe name" required><select id="rk" aria-label="Type"><option>Cook</option><option>Bake</option></select><select id="rs" aria-label="Status"><option value="0">Want to try</option><option value="1">We’ve made it</option></select><textarea id="ri" rows="3" placeholder="Ingredients, one per line"></textarea><textarea id="rm" rows="3" placeholder="Steps or notes"></textarea><input type="text" id="rlink" placeholder="Link to the recipe (optional)" inputmode="url" autocapitalize="off" autocorrect="off"><label class="upl">Photo of the recipe or the finished dish (optional)<input type="file" id="rphoto" accept="image/*"></label><button>Add recipe</button><span class="mut" id="rstat" aria-live="polite"></span></form>
  <div id="rl"></div>
 </section>
 
@@ -354,7 +394,6 @@ let mf='all';
 const TABS=[['home','Home'],['us','Us'],['letters','Letters'],['lists','Lists'],['schedule','Schedule'],['recipes','Recipes'],['notes','Love notes']];
 $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-t="${t[0]}">${t[1]}</a>`).join('');
 $('#tiles').innerHTML=TABS.slice(1).map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('');
-$('#mq').textContent=("Adventures  •  Bucket list  •  Date nights  •  Recipes  •  Love notes  •  ").repeat(8);
 function route(){const h=(location.hash||'#home').slice(1);const id=TABS.some(t=>t[0]===h)?h:'home';
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));scrollTo(0,0);if(id==='us'&&typeof drawTrail==='function')requestAnimationFrame(drawTrail)}
@@ -466,6 +505,7 @@ function renderG(){if(!$('#gol'))return;
  $('#gof').innerHTML=F.map(([f,l])=>`<button class="g ${f===gf?'on':''}" data-gf="${f}">${l}</button>`).join('');
  const l=D.go.filter(x=>gf==='all'||(gf==='new'?!x.h:x.w===gf));
  $('#gol').innerHTML=l.length?l.map(x=>`<article class="gcard ${x.h?'heard':''}"><p class="gw">${esc(x.w)}’s geek out</p><h3>${esc(x.t)}</h3>${x.n?`<p class="gn">${esc(x.n)}</p>`:''}<div class="ga"><button class="g" data-gh="${x.id}">${x.h?'Heard it ✓':'Mark as heard'}</button></div><button class="x" aria-label="Delete topic" data-gd="${x.id}">×</button></article>`).join(''):`<p class="empty">${D.go.length?'Nothing here with this filter.':'No topics yet. Add the first thing you want to geek out about.'}</p>`}
+$('#pickgo').addEventListener('click',()=>{const o=D.go.filter(x=>!x.h),n=$('#gopick');if(!o.length){n.textContent=D.go.length?'You’ve heard every topic. Add a new one above.':'No topics yet. Add one above.'}else{const x=o[Math.floor(Math.random()*o.length)];n.textContent=`${x.t} (${x.w}’s)`}n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')});
 $('#gof').addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){gf=b.dataset.gf;renderG()}});
 $('#gol').addEventListener('click',e=>{const hb=e.target.closest('[data-gh]'),db=e.target.closest('[data-gd]');
  if(hb){const x=D.go.find(g=>g.id===+hb.dataset.gh);if(x){x.h=x.h?0:1;save('go');renderG()}}
@@ -518,12 +558,24 @@ $('#ltform').addEventListener('submit',async e=>{e.preventDefault();const title=
 let rf='all';
 function setRf(f){rf=f;render()}
 function tgR(id){const r=D.r.find(x=>x.id===id);r.s=r.s?0:1;save('r');render()}
-function delR(id){D.r=D.r.filter(x=>x.id!==id);save('r');render()}
-$('#rform').addEventListener('submit',e=>{e.preventDefault();const n=$('#rn').value.trim();if(!n)return;D.r.unshift({id:Date.now(),n,k:$('#rk').value,s:+$('#rs').value,i:$('#ri').value.trim(),m:$('#rm').value.trim()});save('r');['rn','ri','rm'].forEach(i=>$('#'+i).value='');render()});
+function delR(id){const x=D.r.find(r=>r.id===id);D.r=D.r.filter(r=>r.id!==id);save('r');render();if(x&&x.p)dropPhoto(x.p)}
+/* recipe photos, stored in Supabase behind the password */
+const PHC={};
+async function savePhoto(blob){const id=await rpc('photo_add',{pw:PW,type:blob.type||'image/jpeg',data:await b64(blob)});if(typeof id!=='number')throw new Error('not saved');return 'p:'+id}
+async function photoURL(ref){if(!ref||!ref.startsWith('p:'))return '';if(PHC[ref])return PHC[ref];const r=await rpc('photo_get',{pw:PW,pid:+ref.slice(2)});if(r&&r.ok&&/^image\/(jpeg|png|webp|gif)$/.test(r.t)){PHC[ref]=`data:${r.t};base64,${r.data}`;return PHC[ref]}return ''}
+async function dropPhoto(ref){try{if(ref&&ref.startsWith('p:'))await rpc('photo_del',{pw:PW,pid:+ref.slice(2)})}catch(e){}}
+async function smallPhoto(file,max,q){try{const bmp=await createImageBitmap(file);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',q))}catch(e){return null}}
+function hydratePhotos(root){root.querySelectorAll('img[data-ph]').forEach(async im=>{if(im.src)return;try{const u=await photoURL(im.dataset.ph);if(u)im.src=u}catch(e){}})}
+const cleanLink=v=>{v=(v||'').trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch(e){return ''}};
+$('#rform').addEventListener('submit',async e=>{e.preventDefault();const n=$('#rn').value.trim();if(!n)return;const btn=$('#rform button'),st=$('#rstat'),f=$('#rphoto').files[0];btn.disabled=true;
+ let ph='';if(f){st.textContent='Adding the photo…';const b=await smallPhoto(f,1200,.8);if(!b){st.textContent='That photo couldn’t be read. Try a JPG or PNG.'}else{try{ph=await savePhoto(b)}catch(err){st.textContent='The photo couldn’t be saved, but the recipe was.'}}}
+ D.r.unshift({id:Date.now(),n,k:$('#rk').value,s:+$('#rs').value,i:$('#ri').value.trim(),m:$('#rm').value.trim(),u:cleanLink($('#rlink').value),p:ph});save('r');
+ ['rn','ri','rm','rlink'].forEach(i=>$('#'+i).value='');$('#rphoto').value='';if(st.textContent==='Adding the photo…')st.textContent='';btn.disabled=false;render()});
 function renderR(){
  $('#rfl').innerHTML=[['all','Everything'],['0','Want to try'],['1','We’ve made it']].map(([f,l])=>`<button class="g ${f===rf?'on':''}" onclick="setRf('${f}')">${l}</button>`).join('');
  const l=D.r.filter(r=>rf==='all'||String(r.s)===rf);
- $('#rl').innerHTML=l.length?l.map(r=>`<details class="rc"><summary><span>${esc(r.n)}</span><span class="tag">${esc(r.k)}, ${r.s?'made it':'want to try'}</span></summary>${r.i?`<h4>Ingredients</h4><p class="jt">${esc(r.i)}</p>`:''}${r.m?`<h4>Steps and notes</h4><p class="jt">${esc(r.m)}</p>`:''}<div class="ra"><button class="g" onclick="tgR(${r.id})">${r.s?'Move back to want to try':'Mark as made'}</button><button class="g" onclick="delR(${r.id})">Delete</button></div></details>`).join(''):'<p class="empty">No recipes here yet. Add the first one above.</p>';
+ $('#rl').innerHTML=l.length?l.map(r=>`<details class="rc"><summary><span class="rsum">${r.p?`<img class="rthumb" data-ph="${esc(r.p)}" alt="">`:''}<span>${esc(r.n)}</span></span><span class="tag">${esc(r.k)}, ${r.s?'made it':'want to try'}</span></summary>${r.u&&/^https?:\/\//.test(r.u)?`<a class="rlink" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Open the recipe ↗</a>`:''}${r.p?`<img class="rimg" data-ph="${esc(r.p)}" alt="Photo of ${esc(r.n)}" loading="lazy">`:''}${r.i?`<h4>Ingredients</h4><p class="jt">${esc(r.i)}</p>`:''}${r.m?`<h4>Steps and notes</h4><p class="jt">${esc(r.m)}</p>`:''}<div class="ra"><button class="g" onclick="tgR(${r.id})">${r.s?'Move back to want to try':'Mark as made'}</button><button class="g" onclick="delR(${r.id})">Delete</button></div></details>`).join(''):'<p class="empty">No recipes here yet. Add the first one above.</p>';
+ hydratePhotos($('#rl'));
 }
 function render2(){renderR();renderS();renderG();renderL();
  $('#dl').innerHTML=D.dt.length?D.dt.map((x,i)=>`<li class="${x.d?'done':''}"><label><input type="checkbox" ${x.d?'checked':''} onchange="tgD(${i})">${esc(x.t)}<span class="tag">${esc(x.c)}</span></label><button class="x" aria-label="Remove" onclick="delD(${i})">×</button></li>`).join(''):'<p class="empty">Add your first date idea.</p>';
