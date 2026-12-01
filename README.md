@@ -1,2 +1,2 @@
 # drew-and-mae
-A site mae made for us :)
+A site Mae made for us :)
