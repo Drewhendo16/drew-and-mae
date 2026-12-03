@@ -491,6 +491,7 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 .usintro.stacked .ufr{grid-column:1/-1;order:-1}
 @media(max-width:700px){#us[data-msz] .urow,#us[data-msz] .urow.flip{grid-template-columns:1fr!important}}
 .urow .ufr,.usintro .ufr{margin:0!important}
+#us .ushead h2.ustitle{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;text-transform:none;color:var(--yel,var(--acc));font-size:clamp(48px,8vw,96px);line-height:1.1;margin:0;transform:none;display:block}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -526,7 +527,7 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 </section>
 
 <section id="us" data-msz="s">
- <header class="ushead"><h2>Our story</h2><span class="scr">since March 2026</span></header>
+ <header class="ushead"><h2 class="scr ustitle">Since March 2026</h2></header>
  <div class="since" hidden><label>First date <input type="date" id="since" aria-label="Date we got together"></label></div>
  <div id="story" aria-label="Our chapters"></div>
 </section>
