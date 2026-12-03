@@ -525,9 +525,8 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
  <div class="tiles" id="tiles"></div>
 </section>
 
-<section id="us">
+<section id="us" data-msz="s">
  <header class="ushead"><h2>Our story</h2><span class="scr">since March 2026</span></header>
- <div class="pills usize msize" role="group" aria-label="Memory photo size"><span class="mut">Photo size</span><button class="g" data-msz="s">Small</button><button class="g" data-msz="m">Medium</button><button class="g" data-msz="l">Large</button></div>
  <div class="since" hidden><label>First date <input type="date" id="since" aria-label="Date we got together"></label></div>
  <div id="story" aria-label="Our chapters"></div>
 </section>
@@ -739,7 +738,7 @@ function matchIntro(){const f=document.querySelector('.usintro .ufr'),r=document
  const roomy=innerWidth>700&&cw>=w+2*170;row.classList.toggle('stacked',!roomy);row.style.gridTemplateColumns=roomy?`minmax(0,1fr) ${w}px minmax(0,1fr)`:''}
 function setMsz(v){const us=$('#us');if(!us)return;us.dataset.msz=v;us.querySelectorAll('button[data-msz]').forEach(b=>b.classList.toggle('on',b.dataset.msz===v));W('msz',v);requestAnimationFrame(()=>{matchIntro();if(typeof drawTrail==='function')drawTrail()})}
 $('#us').addEventListener('click',e=>{const b=e.target.closest('button[data-msz]');if(b)setMsz(b.dataset.msz)});
-setMsz(R('msz','m'));
+setMsz('s');
 $('#story').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('ufr'))e.target.click()});
 D.since=R('since','2026-03-07');$('#since').value=D.since;
 function days(){const s=$('#since').value;if(!s){$('#days').textContent='–';return}
