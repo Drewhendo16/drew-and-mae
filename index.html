@@ -492,6 +492,17 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 @media(max-width:700px){#us[data-msz] .urow,#us[data-msz] .urow.flip{grid-template-columns:1fr!important}}
 .urow .ufr,.usintro .ufr{margin:0!important}
 #us .ushead h2.ustitle{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;text-transform:none;color:var(--yel,var(--acc));font-size:clamp(48px,8vw,96px);line-height:1.1;margin:0;transform:none;display:block}
+/* love notes jar illustration */
+.ljar{width:min(330px,78vw);margin:0 auto 6px;cursor:pointer;position:relative;filter:drop-shadow(0 18px 26px #0007)}
+.ljar svg{display:block;width:100%;height:auto;overflow:visible}
+.ljar:hover .lid,.ljar:focus-visible .lid{transform:translateY(-6px) rotate(-3deg)}
+.ljar .lid{transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:center}
+.ljar:focus-visible{outline:2px solid var(--yel,var(--acc));outline-offset:8px;border-radius:12px}
+.ljar .fly{position:absolute;left:50%;top:6%;width:64px;height:40px;margin-left:-32px;background:#f8e8a6;box-shadow:0 3px 8px #0005;border-radius:2px;opacity:0;pointer-events:none}
+.ljar .fly.go{animation:fly .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes fly{0%{opacity:1;transform:translateY(60px) rotate(-8deg) scale(.7)}60%{opacity:1;transform:translateY(-70px) rotate(10deg) scale(1)}100%{opacity:0;transform:translateY(-40px) rotate(14deg) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.ljar .fly.go{animation:none}}
+#notes .note{position:relative;background:#f8e8a6!important;color:#3b3220!important;border:0!important;font-family:"Caveat",cursive;font-size:clamp(28px,5vw,40px);transform:rotate(-1.5deg);box-shadow:0 14px 28px #0006}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -627,7 +638,7 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 
 <section id="notes">
  <h2>Love notes <span class="s">jar</span></h2>
- <div class="jar"><button id="pull">Pull a note</button>
+ <div class="jar"><div class="ljar" id="ljar" role="button" tabindex="0" aria-label="The love notes jar. Tap to pull a note."></div><button id="pull">Pull a note</button>
   <div class="note s" id="note" aria-live="polite">Pull a note from the jar.</div>
   <p class="mut" id="cnt"></p></div>
  <form class="add" data-f="n"><input type="text" placeholder="Write a note for the jar" required><button>Drop it in</button></form>
@@ -769,7 +780,7 @@ function render(){
  $('#mf').innerHTML=['all','watch','read','listen'].map(f=>`<button class="g ${f===mf?'on':''}" data-mf="${f}">${f==='all'?'Everything':f[0].toUpperCase()+f.slice(1)}</button>`).join('');
  const ml=D.m.map((x,i)=>[x,i]).filter(([x])=>mf==='all'||x.k===mf);
  $('#ml').innerHTML=ml.length?ml.map(([x,i])=>li('m',i,x,`<span class="tag">${x.k}</span>`)).join(''):'<p class="empty">Nothing here yet.</p>';
- $('#cnt').textContent=(SAMPLE.length+D.n.length)+' notes in the jar';render2();
+ $('#cnt').textContent=(SAMPLE.length+D.n.length)+' notes in the jar';if(typeof drawJar==='function')drawJar();render2();
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tg],[data-rm],[data-mf],[data-mv],[data-gp]');if(!t)return;
  const q=t.dataset;
@@ -782,6 +793,30 @@ document.querySelectorAll('form.add').forEach(f=>f.addEventListener('submit',e=>
  if(k==='b')D.b.push({t,d:0});if(k==='m')D.m.push({t,k:f.querySelector('select').value,d:0});
  if(k==='n')D.n.push(t);
  save(k);i.value='';render()}));
+
+/* love notes jar: one folded paper slip per note, piling up inside the glass */
+const SLIP=['#f8e8a6','#f3d58a','#f6e3b0','#e9c98f','#dfe6e8','#cfd9de','#f2c9a0','#efe0c4','#e8d48a'];
+function drawJar(){const el=$('#ljar');if(!el)return;const n=SAMPLE.length+D.n.length;
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const fill=Math.min(.9,.22+n*.025),top=396-300*fill,slipsN=Math.round(26+fill*120);
+ let slips='';for(let i=0;i<slipsN;i++){const t=i/slipsN;const y=394-(394-top)*t-rnd()*10+4;const x=56+rnd()*208;
+  const w=26+rnd()*20,hh=18+rnd()*12,r=(rnd()-.5)*80,c=SLIP[Math.floor(rnd()*SLIP.length)];
+  slips+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="1.5" fill="${c}" stroke="#00000026" stroke-width=".6"/><path d="M${-w/2} ${-hh/2+hh*.45}L${w/2} ${-hh/2+hh*.4}" stroke="#0000001c" stroke-width=".7"/></g>`}
+ el.innerHTML=`<svg viewBox="0 0 320 420" aria-hidden="true"><defs><clipPath id="jarin"><path d="M70 86 Q52 96 50 130 L50 372 Q50 396 76 398 L244 398 Q270 396 270 372 L270 130 Q268 96 250 86 Z"/></clipPath>
+ <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".18" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="lidg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8d2c2"/><stop offset=".5" stop-color="#a9a291"/><stop offset="1" stop-color="#8a8474"/></linearGradient></defs>
+ <path d="M70 86 Q52 96 50 130 L50 372 Q50 396 76 398 L244 398 Q270 396 270 372 L270 130 Q268 96 250 86 Z" fill="#ffffff10"/>
+ <g clip-path="url(#jarin)">${slips}</g>
+ <path d="M70 86 Q52 96 50 130 L50 372 Q50 396 76 398 L244 398 Q270 396 270 372 L270 130 Q268 96 250 86 Z" fill="url(#glass)" stroke="#e9eef0" stroke-opacity=".7" stroke-width="2.5"/>
+ <path d="M66 140 Q62 250 66 360" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M80 130 Q78 160 80 180" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <rect x="74" y="74" width="172" height="16" rx="4" fill="#e9eef0" fill-opacity=".35" stroke="#e9eef0" stroke-opacity=".6"/>
+ <g class="lid"><rect x="68" y="38" width="184" height="40" rx="7" fill="url(#lidg)"/>${Array.from({length:22},(_,i)=>`<line x1="${76+i*8}" y1="42" x2="${76+i*8}" y2="74" stroke="#6f6a5c" stroke-opacity=".45" stroke-width="1.2"/>`).join('')}<rect x="68" y="38" width="184" height="8" rx="4" fill="#efeadc" fill-opacity=".7"/></g>
+ <g transform="translate(160 262) rotate(-4)"><rect x="-58" y="-24" width="116" height="48" rx="3" fill="#f6efd8" stroke="#00000022"/><text x="0" y="-2" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#3b3220">love notes</text><text x="0" y="16" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#6b5a3a">for D &amp; M</text></g>
+ </svg><span class="fly"></span>`}
+function pullFromJar(){const f=$('#ljar .fly');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}$('#pull').click()}
+$('#ljar').addEventListener('click',pullFromJar);
+$('#ljar').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pullFromJar()}});
 $('#pull').addEventListener('click',()=>{const all=SAMPLE.concat(D.n);const n=$('#note');
  n.textContent=all[Math.floor(Math.random()*all.length)];n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')});
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
