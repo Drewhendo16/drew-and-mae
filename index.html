@@ -262,6 +262,8 @@ html[data-style="eve"] .note{background:#f6f1e4;color:#1c4430;border-top-color:#
 /* ===== Lists: notebook covers, then a ruled paper page per list ===== */
 /* covers styled like the yellow to-do sheet: manila paper, an inset border, margin rules and a boxed label */
 #lists .lhead{margin-bottom:26px}
+#lists:not(.open) .lhead{margin-top:clamp(28px,4vw,56px)}
+#lists:not(.open) .books{margin-top:clamp(14px,2vw,30px)!important}
 .books{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.6vw,32px);margin:0 calc(-1 * clamp(0px,4vw,60px)) 44px}
 .cover{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4.1;padding:22px 18px 16px;background:var(--c);color:#3b3a33;text-decoration:none;border-radius:3px;box-shadow:0 16px 30px #0007,inset 6px 0 0 #00000012;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;overflow:hidden}
 .cover:hover,.cover:focus-visible{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 24px 40px #0008,inset 6px 0 0 #00000012}
@@ -325,7 +327,7 @@ html[data-style="eve"] #lists .paper .note{background:#f6efcf;color:var(--pi);bo
 #lists .cover ul li::before{border-color:#5b4a2b;left:3px}
 #lists .cover .cnum{position:relative;z-index:1;color:#8f7f55;text-align:center;margin-top:10px}
 .lphotos{display:grid;grid-template-columns:repeat(4,1fr);width:100vw;margin:20px 0 40px calc(50% - 50vw)}
-.lphotos .lph{aspect-ratio:4/3;background:#203d2c center/cover no-repeat}
+.lphotos .lph{aspect-ratio:1/1;background:#203d2c center/cover no-repeat}
 #lists.open .lphotos{display:none}
 
 @media(max-width:820px){.books{grid-template-columns:1fr 1fr}}
@@ -471,7 +473,8 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 #us,#lists{padding-bottom:0!important;margin-bottom:0!important}
 #lists.open{padding-bottom:140px!important}
 #lists.on:not(.open){display:flex!important;flex-direction:column;min-height:calc(100svh - var(--navh,70px))}
-#lists.on:not(.open) .lphotos{margin-top:auto}
+#lists.on:not(.open) .lphotos{margin-top:clamp(20px,3vw,44px);flex:1 1 auto}
+#lists .lphotos .lph{aspect-ratio:auto!important;min-height:clamp(260px,28vw,420px)}
 /* memory photo size buttons */
 .msize{align-items:center;gap:8px;margin:-24px 0 40px}.msize .mut{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
 #us[data-msz="s"] .urow .ufr{width:min(100%,340px)!important}
@@ -483,6 +486,11 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 #us[data-msz="l"] .usintro{grid-template-columns:1fr minmax(320px,600px) 1fr!important}
 #us[data-msz="l"] .wrap,#us[data-msz="l"]{max-width:none}
 @media(max-width:700px){#us[data-msz] .urow .ufr{width:var(--mpw,92%)!important}#us[data-msz="s"]{--mpw:66%}#us[data-msz="m"]{--mpw:82%}#us[data-msz="l"]{--mpw:100%}}
+/* first-photo row stacks (photo on top, details below) when there isn't room beside it */
+.usintro.stacked{grid-template-columns:1fr 1fr!important;row-gap:28px}
+.usintro.stacked .ufr{grid-column:1/-1;order:-1}
+@media(max-width:700px){#us[data-msz] .urow,#us[data-msz] .urow.flip{grid-template-columns:1fr!important}}
+.urow .ufr,.usintro .ufr{margin:0!important}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -707,7 +715,7 @@ function syncTiles(){const home=$('#home'),t=$('#tiles');if(!home||!t)return;
  t.style.setProperty('margin-top',(top-tr.top)+'px','important');t.style.height=(bot-top)+'px'}
 addEventListener('resize',()=>{clearTimeout(window._stT);window._stT=setTimeout(syncTiles,100)});
 addEventListener('load',syncTiles);
-function drawTrail(){const st=$('#story');if(!st||!st.offsetParent)return;const svg=st.querySelector('.trail');const sr=st.getBoundingClientRect();
+function drawTrail(){if(typeof matchIntro==='function')matchIntro();const st=$('#story');if(!st||!st.offsetParent)return;const svg=st.querySelector('.trail');const sr=st.getBoundingClientRect();
  const fr=[...st.querySelectorAll('.usintro .ufr,.urow .ufr')].map(e=>{const r=e.getBoundingClientRect(),row=e.parentElement;let bot=r.bottom;row.querySelectorAll('.utext,.uside').forEach(t=>{const q=t.getBoundingClientRect();if(q.top>=r.bottom-4)bot=Math.max(bot,q.bottom)});return{x:r.left-sr.left+r.width/2,t:r.top-sr.top,b:bot-sr.top,l:r.left-sr.left,r:r.right-sr.left}});
  const hd=[...st.querySelectorAll('.usub')].map(e=>{const r=e.getBoundingClientRect();return{t:r.top-sr.top,b:r.bottom-sr.top}});
  let d='';for(let i=0;i<fr.length-1;i++){const a=fr[i],z=fr[i+1];let y1=a.b+16;hd.forEach(q=>{if(q.t>a.b-4&&q.b<z.t+4)y1=Math.max(y1,q.b+18)});const y2=z.t-16,k=(y2-y1)*.6;d+=`M${a.x} ${y1}C${a.x} ${y1+k},${z.x} ${y2-k},${z.x} ${y2}`}
@@ -724,7 +732,12 @@ $('#story').addEventListener('click',e=>{const b=e.target.closest('button[data-u
 setUsz(R('usz','m'));
 
 /* memory photo size buttons (remembered on this device) */
-function setMsz(v){const us=$('#us');if(!us)return;us.dataset.msz=v;us.querySelectorAll('button[data-msz]').forEach(b=>b.classList.toggle('on',b.dataset.msz===v));W('msz',v);requestAnimationFrame(()=>{if(typeof drawTrail==='function')drawTrail()})}
+
+/* first memory photo: same width as the chapter photos */
+function matchIntro(){const f=document.querySelector('.usintro .ufr'),r=document.querySelector('.urow .ufr');if(!f||!r||!r.offsetWidth)return;
+ const w=r.getBoundingClientRect().width,row=f.parentElement,cw=row.parentElement.getBoundingClientRect().width;f.style.width=w+'px';f.style.justifySelf='center';
+ const roomy=innerWidth>700&&cw>=w+2*170;row.classList.toggle('stacked',!roomy);row.style.gridTemplateColumns=roomy?`minmax(0,1fr) ${w}px minmax(0,1fr)`:''}
+function setMsz(v){const us=$('#us');if(!us)return;us.dataset.msz=v;us.querySelectorAll('button[data-msz]').forEach(b=>b.classList.toggle('on',b.dataset.msz===v));W('msz',v);requestAnimationFrame(()=>{matchIntro();if(typeof drawTrail==='function')drawTrail()})}
 $('#us').addEventListener('click',e=>{const b=e.target.closest('button[data-msz]');if(b)setMsz(b.dataset.msz)});
 setMsz(R('msz','m'));
 $('#story').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('ufr'))e.target.click()});
