@@ -451,6 +451,15 @@ html[data-style="eve"] nav{max-width:none;width:100%}
 html[data-hl="stackleft"] #home.on .tiles{grid-template-rows:repeat(6,1fr);align-self:start}
 html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;justify-content:center;padding:0}
 @media(max-width:700px){html[data-hl="stackleft"] #home.on .tiles{height:auto;grid-template-rows:none}html[data-hl="stackleft"] #home.on .tiles a{padding:14px}}
+/* Us: bigger photos, and dates that never reach the pictures */
+.urow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;max-width:1160px!important;gap:clamp(36px,6vw,96px)!important}
+.urow.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}
+.urow .ufr{width:min(100%,500px)!important}
+.urow .utext{min-width:0;width:100%;max-width:440px!important;box-sizing:border-box;padding-left:clamp(10px,2vw,30px)}
+.urow.flip .utext{padding-left:0;padding-right:clamp(10px,2vw,30px)}
+.urow .scr{transform:none!important;font-size:clamp(30px,3.6vw,50px)!important;overflow-wrap:anywhere;padding:0 .15em}
+.usintro{grid-template-columns:1fr minmax(280px,480px) 1fr!important}
+@media(max-width:700px){.urow,.urow.flip{grid-template-columns:1fr!important}.urow .utext,.urow.flip .utext{padding:0 8px;max-width:none!important}.urow .ufr,.urow.flip .ufr{width:92%!important}}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -674,7 +683,7 @@ function syncTiles(){const home=$('#home'),t=$('#tiles');if(!home||!t)return;
 addEventListener('resize',()=>{clearTimeout(window._stT);window._stT=setTimeout(syncTiles,100)});
 addEventListener('load',syncTiles);
 function drawTrail(){const st=$('#story');if(!st||!st.offsetParent)return;const svg=st.querySelector('.trail');const sr=st.getBoundingClientRect();
- const fr=[...st.querySelectorAll('.usintro .ufr,.urow .ufr')].map(e=>{const r=e.getBoundingClientRect();return{x:r.left-sr.left+r.width/2,t:r.top-sr.top,b:r.bottom-sr.top,l:r.left-sr.left,r:r.right-sr.left}});
+ const fr=[...st.querySelectorAll('.usintro .ufr,.urow .ufr')].map(e=>{const r=e.getBoundingClientRect(),row=e.parentElement;let bot=r.bottom;row.querySelectorAll('.utext,.uside').forEach(t=>{const q=t.getBoundingClientRect();if(q.top>=r.bottom-4)bot=Math.max(bot,q.bottom)});return{x:r.left-sr.left+r.width/2,t:r.top-sr.top,b:bot-sr.top,l:r.left-sr.left,r:r.right-sr.left}});
  let d='';for(let i=0;i<fr.length-1;i++){const a=fr[i],z=fr[i+1],y1=a.b+16,y2=z.t-16,k=(y2-y1)*.6;d+=`M${a.x} ${y1}C${a.x} ${y1+k},${z.x} ${y2-k},${z.x} ${y2}`}
  svg.setAttribute('viewBox',`0 0 ${sr.width} ${sr.height}`);
  svg.innerHTML=`<defs><marker id="trh" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 2L7 6L2 10" fill="none" stroke="var(--yel,#e9b949)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`+d.split('M').filter(Boolean).map(s=>`<path d="M${s}" fill="none" stroke="var(--yel,#e9b949)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.1 11" opacity="1" marker-end="url(#trh)"/>`).join('')}
