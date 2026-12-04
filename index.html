@@ -503,6 +503,8 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 @keyframes fly{0%{opacity:1;transform:translateY(60px) rotate(-8deg) scale(.7)}60%{opacity:1;transform:translateY(-70px) rotate(10deg) scale(1)}100%{opacity:0;transform:translateY(-40px) rotate(14deg) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.ljar .fly.go{animation:none}}
 #notes .note{position:relative;background:#f8e8a6!important;color:#3b3220!important;border:0!important;font-family:"Caveat",cursive;font-size:clamp(28px,5vw,40px);transform:rotate(-1.5deg);box-shadow:0 14px 28px #0006}
+#us .usdays{margin:6px 0 0;font-size:clamp(15px,1.6vw,18px);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+#us .usdays b{color:var(--yel,var(--acc));font-size:1.5em;font-weight:600;letter-spacing:.04em;margin-right:4px}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -538,7 +540,7 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 </section>
 
 <section id="us" data-msz="s">
- <header class="ushead"><h2 class="scr ustitle">Since March 2026</h2></header>
+ <header class="ushead"><h2 class="scr ustitle">Memories of Us</h2><p class="usdays"><b id="days">–</b> days together</p></header>
  <div class="since" hidden><label>First date <input type="date" id="since" aria-label="Date we got together"></label></div>
  <div id="story" aria-label="Our chapters"></div>
 </section>
@@ -707,10 +709,8 @@ paint($('#p1'),PORT,v);paint($('#p2'),LAND,v);paint($('#p3'),PORT,v+1);
 /* us */
 /* our story: an intro photo, then chapters alternating sides, then a strip of every other photo */
 const frame=(c,i)=>`<figure class="ufr" tabindex="0" role="img" aria-label="Photo from ${esc(c.t)}${c.imgs.length>1?'. Tap for another photo.':''}" data-c="${i}" data-n="0"><div class="ph" style="background-image:url(${c.imgs[0]})"></div></figure>`;
-(function(){const c0=CHAPTERS[0],rest=CHAPTERS.slice(1);
- let html=`<div class="usintro"><div class="uside"><p class="ulab">${esc(c0.t)}</p><p class="utx">${esc(c0.d)}</p></div>${frame(c0,0)}<div class="uside"><p class="ulab">Together</p><p class="utx"><b id="days">–</b>days since our first date</p></div></div>`;
- html+=`<h3 class="usub">Our chapters<span class="scr">together</span></h3>`;
- html+=rest.map((c,k)=>{const i=k+1;return `<article class="urow ${k%2?'flip':''}">${frame(c,i)}<div class="utext"><span class="scr">${esc(c.d)}</span><p class="ulab">${esc(c.t)}</p>${c.imgs.length>1?'<p class="uhint">Tap the photo for more</p>':''}</div></article>`}).join('');
+(function(){
+ let html=CHAPTERS.map((c,i)=>`<article class="urow ${i%2?'flip':''}">${frame(c,i)}<div class="utext"><span class="scr">${esc(c.d)}</span><p class="ulab">${esc(c.t)}</p>${c.imgs.length>1?'<p class="uhint">Tap the photo for more</p>':''}</div></article>`).join('');
  const more=[...MOREUS];CHAPTERS.forEach(c=>c.imgs.slice(1).forEach(u=>more.push(u)));
  if(more.length)html+=`<h3 class="usub">More of<span class="scr">us</span></h3><div class="pills usize" role="group" aria-label="Photo size"><button class="g" data-usz="s">Small</button><button class="g" data-usz="m">Medium</button><button class="g" data-usz="l">Large</button></div><div class="ustrip" aria-label="More photos of us">${more.map(u=>`<div role="img" aria-label="A photo of us" style="background-image:url(${u})"></div>`).join('')}</div>`;
  $('#story').innerHTML='<svg class="trail" aria-hidden="true"></svg>'+html;requestAnimationFrame(drawTrail)})();
