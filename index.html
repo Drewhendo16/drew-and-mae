@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
+<html data-nfx="grow" data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drew &amp; Mae</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Caveat:wght@500&family=Pinyon+Script&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Instrument+Serif:ital@0;1&display=swap">
@@ -654,6 +654,22 @@ html[data-lts="a"] #ltform{padding:22px 26px 24px 58px;background-image:linear-g
 #reader .paper .ract{margin-left:-2px;margin-right:-2px}
 @media(max-width:600px){#reader .paper::before{left:18px}#reader .paper::after{right:18px}#reader .paper{padding:30px 38px 24px}}
 #schedule [hidden]{display:none!important}
+/* pulled note flies forward */
+.nfly{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0b1a12b3;opacity:0;pointer-events:none;transition:opacity .35s;cursor:pointer;perspective:1200px}
+.nfly.on{opacity:1;pointer-events:auto}
+.nfly .nfc{position:relative;width:min(520px,86vw);min-height:220px;display:grid;place-items:center;padding:40px 36px;box-sizing:border-box;background:#f8e8a6;color:#3b3220;font-family:"Caveat",cursive;font-size:clamp(30px,5.4vw,44px);line-height:1.25;text-align:center;box-shadow:0 40px 80px #000c,0 6px 14px #0006;border-radius:2px;
+ background-image:repeating-linear-gradient(transparent 0 37px,#b8a66f44 37px 38px)}
+.nfly .nfc::after{content:"tap anywhere to put it back";position:absolute;bottom:-38px;left:0;right:0;font:12px "Courier Prime",monospace;letter-spacing:.18em;text-transform:uppercase;color:#f8e8a6cc}
+.nfly.on .nfc{animation:nf-grow .9s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes nf-grow{0%{transform:translate(var(--fx),var(--fy)) scale(.08) rotate(-30deg)}60%{transform:translate(0,-30px) scale(1.06) rotate(4deg)}100%{transform:none;rotate:-2deg}}
+html[data-nfx="unfold"] .nfly.on .nfc{animation:nf-up .55s cubic-bezier(.3,.8,.3,1) both,nf-open .6s .5s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:50% 0}
+@keyframes nf-up{0%{translate:var(--fx) var(--fy);scale:.12}100%{translate:0 0;scale:1}}
+@keyframes nf-open{0%{transform:scaleY(.12)}100%{transform:scaleY(1);rotate:-2deg}}
+html[data-nfx="flutter"] .nfly.on .nfc{animation:nf-flut 1.3s cubic-bezier(.3,.7,.3,1) both}
+@keyframes nf-flut{0%{transform:translate(var(--fx),var(--fy)) scale(.1) rotate(0)}25%{transform:translate(calc(var(--fx)*.6 + 60px),calc(var(--fy)*.6)) scale(.35) rotate(18deg)}50%{transform:translate(calc(var(--fx)*.3 - 50px),calc(var(--fy)*.3)) scale(.6) rotate(-14deg)}75%{transform:translate(30px,0) scale(.88) rotate(8deg)}100%{transform:none;rotate:-2deg}}
+html[data-nfx="flip"] .nfly.on .nfc{animation:nf-flip 1s cubic-bezier(.25,.8,.3,1) both}
+@keyframes nf-flip{0%{transform:translate(var(--fx),var(--fy)) scale(.1) rotateY(540deg)}100%{transform:none;rotate:-2deg}}
+@media(prefers-reduced-motion:reduce){.nfly.on .nfc{animation:none!important}}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -976,7 +992,9 @@ function renderNotes(){if(!$('#nwho'))return;const me=noteMe(),them=noteThem(),m
 $('#nwho').addEventListener('click',e=>{const b=e.target.closest('[data-nw]');if(!b)return;W('who',b.dataset.nw==='Drew'?'sd':'sm');const n=$('#note');n.textContent='Tap the jar to pull a note.';renderNotes()});
 function pullFromJar(){const f=$('#ljar .fly');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
  const pool=notesForMe(),n=$('#note');const x=pool[Math.floor(Math.random()*pool.length)];
- n.textContent=pool.length?(typeof x==='string'?x:x.t):`No notes for you yet. Ask ${noteThem()} to drop one in!`;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}
+ const t=pool.length?(typeof x==='string'?x:x.t):`No notes for you yet. Ask ${noteThem()} to drop one in!`;n.textContent='Tap the jar to pull a note.';flyNote(t)}
+function flyNote(t){let o=$('#nfly');if(!o){o=document.createElement('div');o.id='nfly';o.className='nfly';o.setAttribute('role','dialog');o.setAttribute('aria-label','Your love note');o.innerHTML='<div class="nfc"></div>';document.body.appendChild(o);o.addEventListener('click',()=>o.classList.remove('on'));document.addEventListener('keydown',e=>{if(e.key==='Escape')o.classList.remove('on')})}
+ const j=$('#ljar').getBoundingClientRect(),fx=(j.left+j.width/2)-innerWidth/2,fy=(j.top+j.height*.35)-innerHeight/2;o.style.setProperty('--fx',fx+'px');o.style.setProperty('--fy',fy+'px');o.querySelector('.nfc').textContent=t;o.classList.remove('on');void o.offsetWidth;setTimeout(()=>o.classList.add('on'),250)}
 /* love notes jar: hand-drawn line jar in butter yellow */
 let JSTYLE='line';const JINK='#f8e8a6';
 const _drawJar=drawJar;
