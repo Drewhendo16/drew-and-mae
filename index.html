@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
+<html data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drew &amp; Mae</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Caveat:wght@500&family=Pinyon+Script&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Instrument+Serif:ital@0;1&display=swap">
@@ -578,6 +578,49 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 #rl .rrate button.on{background:#e9b949!important}
 #rl .rstar{color:#b5473d;font-weight:700}
 @media(max-width:760px){.rwrap{grid-template-columns:1fr}.rwrap #rform{position:static}}
+/* ===== letter writing area: shared bits ===== */
+.ltwrap{display:grid;gap:clamp(24px,5vw,70px);align-items:start;margin-top:10px}
+.ltright{min-width:0}.ltright #ltf{margin-top:0}
+.ltwrap #ltadd summary{margin-bottom:12px}
+#ltform{position:relative;max-width:none;display:flex;flex-wrap:wrap;gap:12px}
+#ltform>*{flex:1 1 100%}
+#ltform select,#ltform input:not([type=file]),#ltform textarea{background:transparent!important;border:0!important;border-bottom:1px dashed currentColor!important;border-radius:0!important;color:inherit!important;font:inherit}
+#ltform textarea{min-height:170px;line-height:28px}
+#ltform .upl{color:inherit;opacity:.8}
+#ltform button{background:transparent!important;color:inherit!important;border:1px solid currentColor!important}
+.ltstamp,.ltdear{display:none}
+/* layouts */
+html[data-ltl="top"] .ltwrap{grid-template-columns:1fr}html[data-ltl="top"] #ltadd{order:-1;max-width:720px;width:100%;justify-self:center}
+html[data-ltl="left"] .ltwrap{grid-template-columns:minmax(300px,420px) 1fr}html[data-ltl="left"] #ltadd{order:-1;position:sticky;top:16px}
+html[data-ltl="right"] .ltwrap{grid-template-columns:1fr minmax(300px,420px)}html[data-ltl="right"] #ltadd{position:sticky;top:16px}
+html[data-ltl="left"] #ltl,html[data-ltl="right"] #ltl{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+html[data-ltl="left"] #ltf,html[data-ltl="right"] #ltf{justify-content:center}
+@media(max-width:800px){html[data-ltl] .ltwrap{grid-template-columns:1fr}html[data-ltl] #ltadd{position:static;order:-1}}
+/* A. Lined stationery with a stamp */
+html[data-lts="a"] #ltform{background:#fdfaf1;color:#3a3226;padding:64px 28px 26px 58px;box-shadow:0 18px 36px #0008;border-radius:3px;
+ background-image:linear-gradient(90deg,transparent 40px,#e3a4a0 40px,#e3a4a0 41px,transparent 41px),repeating-linear-gradient(transparent 0 27px,#9cb8cf66 27px 28px);font-family:"Caveat",cursive;font-size:21px}
+html[data-lts="a"] .ltstamp{display:grid;place-items:center;position:absolute;top:14px;right:18px;width:58px;height:68px;background:#f8e8a6;border:3px dotted #fdfaf1;outline:2px solid #c9a646;transform:rotate(4deg);color:#7a2232;font:600 13px "Courier Prime",monospace}
+html[data-lts="a"] .ltdear{display:block;position:absolute;top:18px;left:58px;margin:0;font-size:30px}
+/* B. Airmail envelope */
+html[data-lts="b"] #ltform{background:#f6f1e3;color:#24364a;padding:40px 30px 28px;font-family:"Courier Prime",monospace;font-size:15px;border:12px solid transparent;
+ border-image:repeating-linear-gradient(-45deg,#c0392b 0 14px,#f6f1e3 14px 22px,#2c5f9e 22px 36px,#f6f1e3 36px 44px) 12;box-shadow:0 18px 36px #0008}
+html[data-lts="b"] .ltstamp{display:grid;place-items:center;position:absolute;top:10px;right:14px;width:62px;height:62px;border-radius:50%;border:2px solid #2c5f9e;color:#2c5f9e;font:700 11px "Courier Prime",monospace;transform:rotate(-12deg)}
+html[data-lts="b"] .ltstamp::after{content:"PAR AVION";position:absolute;bottom:-18px;font-size:9px;letter-spacing:.2em}
+/* C. Typewriter sheet */
+html[data-lts="c"] #ltform{background:#fbf9f3;color:#222;padding:44px 40px 30px;font-family:"Courier Prime",monospace;font-size:15px;box-shadow:0 2px 0 #e7e2d6,0 4px 0 #f1ede3,0 6px 0 #e2ddd0,0 22px 40px #0008}
+html[data-lts="c"] .ltdear{display:block;font-size:17px;margin:0 0 4px}
+html[data-lts="c"] #ltform textarea{border:0!important;background:repeating-linear-gradient(transparent 0 27px,#0000000d 27px 28px)!important}
+/* D. Parchment with a wax seal */
+html[data-lts="d"] #ltform{background:radial-gradient(ellipse at 30% 20%,#f6e8c6,#e9d3a2 70%,#d9bd85);color:#4a3418;padding:56px 34px 70px;font-family:"Instrument Serif",Georgia,serif;font-size:19px;border-radius:4px;box-shadow:0 18px 36px #0009,inset 0 0 40px #b08a4a55}
+html[data-lts="d"] .ltdear{display:block;position:absolute;top:16px;left:34px;margin:0;font-style:italic;font-size:28px}
+html[data-lts="d"] .ltstamp{display:grid;place-items:center;position:absolute;bottom:14px;right:24px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#a8323f,#7a2232 70%);color:#f3d9b0;font:italic 18px "Instrument Serif",serif;box-shadow:0 3px 8px #0006,inset 0 0 0 4px #6a1c29}
+#lists .jar{display:flex;flex-direction:column;align-items:center;text-align:center;border-bottom:0}#lists .jar .note:empty{display:none}#lists .jar .note{margin-top:14px}
+#lists .jar{padding-bottom:22px}
+#schedule .planner{background-color:#f8e8a6!important}
+#schedule .planner input,#schedule .planner select{background:#fcf3cc!important}
+#schedule .planner #sgrid .c{background:#fdf6d8}
+#schedule .planner #sgrid .c.f{background:#f3d27a}
+#recipes .fm,#recipes .rc{background-color:#f8e8a6!important}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -621,18 +664,21 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 <section id="letters">
  <h2>Our <span class="s">letters</span></h2>
  <p class="mut">Every letter we’ve written each other, in one place. Tap an envelope to open it.</p>
- <div class="pills" id="ltf"></div>
- <div id="ltl" class="envs"></div>
- <details class="ltadd" id="ltadd"><summary><span class="btnlike">Add a letter</span></summary>
+ <div class="ltwrap">
+ <div class="ltright"><div class="pills" id="ltf"></div>
+ <div id="ltl" class="envs"></div></div>
+ <details class="ltadd" id="ltadd" open><summary><span class="btnlike">Write a letter</span></summary>
  <form class="fm" id="ltform">
+  <div class="ltstamp" aria-hidden="true"><span>D&amp;M</span></div><p class="ltdear">My dearest,</p>
   <select id="ltfrom" aria-label="Who wrote it"><option value="Mae">From Mae</option><option value="Drew">From Drew</option></select>
   <input type="text" id="lttitle" placeholder="A title, like Happy birthday or Before you left" required>
   <input type="date" id="ltdate" aria-label="Date written (optional)">
   <label class="upl ltopenl">Keep it sealed until (optional), and it can’t be opened before this day<input type="date" id="ltopen" aria-label="Keep it sealed until"></label>
   <label class="upl" id="ltfilewrap">Photos or scans of the letter (JPG, PNG or PDF)<input type="file" id="ltfiles" accept="image/*,application/pdf" multiple></label>
   <textarea id="lttext" rows="6" placeholder="Or type the letter out here (optional)"></textarea>
-  <button>Save letter</button><span class="mut" id="ltstat" aria-live="polite"></span>
+  <button>Seal it</button><span class="mut" id="ltstat" aria-live="polite"></span>
  </form></details>
+ </div>
  <div id="reader" class="reader" hidden><div class="rbg" data-close></div><article class="paper" role="dialog" aria-modal="true" aria-labelledby="rtitle"><button class="x rclose" data-close aria-label="Close letter">×</button><div id="rbody"></div></article></div>
 </section>
 
@@ -646,7 +692,6 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
    <div class="phead"><span>No. 01</span><span data-count="bucket"></span></div>
  <form class="add" data-f="b"><input type="text" placeholder="Something we want to do together" required><button>Add to list</button></form>
  <ul id="bl"></ul>
-   <div class="pfoot">Drew &amp; Mae</div>
   </div>
  </div>
  <div class="book" data-book="watch">
@@ -656,8 +701,7 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
  <div class="pills" id="mf"></div>
  <form class="add" data-f="m"><input type="text" placeholder="A show, movie or book" required><select aria-label="Type"><option value="watch">Watch</option><option value="read">Read</option></select><button>Add</button></form>
  <ul id="ml"></ul>
- <div class="jar"><button id="pickw">Pick a show or movie</button><div class="note s" id="wpick" aria-live="polite">Can’t decide what to watch? Let the list choose.</div></div>
-   <div class="pfoot">Drew &amp; Mae</div>
+ <div class="jar"><button id="pickw">Pick a show or movie</button><div class="note s" id="wpick" aria-live="polite"></div></div>
   </div>
  </div>
  <div class="book" data-book="dates">
@@ -666,8 +710,7 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
    <div class="phead"><span>No. 03</span><span data-count="dates"></span></div>
   <form class="fm" id="df"><input type="text" id="di" placeholder="A date idea" required><select id="dc" aria-label="Type"><option>Cozy</option><option>Outdoors</option><option>Out &amp; about</option><option>Food</option><option>Active</option></select><button>Add idea</button></form>
  <ul id="dl"></ul>
- <div class="jar"><button onclick="pickDate()">Pick a date for us</button><div class="note s" id="dpick" aria-live="polite">Not sure what to do? Pull one from the list.</div></div>
-   <div class="pfoot">Drew &amp; Mae</div>
+ <div class="jar"><button onclick="pickDate()">Pick a date for us</button><div class="note s" id="dpick" aria-live="polite"></div></div>
   </div>
  </div>
  <div class="book" data-book="geek">
@@ -677,8 +720,7 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
  <div class="pills" id="gof"></div>
  <form class="fm" id="gofm"><input type="text" id="got" placeholder="A topic to geek out about" required><select id="gow" aria-label="Whose geek out is it"><option>Mae</option><option>Drew</option></select><textarea id="gon" rows="2" placeholder="Notes, links, or the best part (optional)"></textarea><button>Add topic</button></form>
  <div id="gol"></div>
- <div class="jar"><button id="pickgo">Pick a topic</button><div class="note s" id="gopick" aria-live="polite">Not sure what to geek out about? Let the list choose.</div></div>
-   <div class="pfoot">Drew &amp; Mae</div>
+ <div class="jar"><button id="pickgo">Pick a topic</button><div class="note s" id="gopick" aria-live="polite"></div></div>
   </div>
  </div>
 </section>
