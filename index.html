@@ -566,8 +566,9 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 .ltopenl{color:var(--mut)}
 #lists .paper .phead+*{margin-top:18px}
 /* recipes: new card on the left, recipe cards on the right */
-.rwrap{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(20px,3vw,40px);align-items:start;margin-top:18px}
+.rwrap{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(28px,6vw,90px);align-items:start;margin-top:18px}
 .rwrap #rform{position:sticky;top:16px;margin:0;max-width:none}
+.rright{min-width:0}.rright #rfl{justify-content:center;margin:0 0 22px}
 .rwrap #rl{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 #rform>*{flex:1 1 100%!important}
 .rrate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:16px 0 4px}
@@ -703,11 +704,9 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 
 <section id="recipes">
  <h2>Recipes</h2>
- <p class="mut">Things we’ve cooked and baked together, and things we want to try.</p>
- <div class="pills" id="rfl"></div>
  <div class="rwrap">
  <form class="fm" id="rform"><input type="text" id="rn" placeholder="Recipe name" required><select id="rk" aria-label="Type"><option>Cook</option><option>Bake</option></select><select id="rs" aria-label="Status"><option value="0">Want to try</option><option value="1">We’ve made it</option></select><textarea id="ri" rows="3" placeholder="Ingredients, one per line"></textarea><textarea id="rm" rows="3" placeholder="Steps or notes"></textarea><input type="text" id="rlink" placeholder="Link to the recipe (optional)" inputmode="url" autocapitalize="off" autocorrect="off"><label class="upl">Photo of the recipe or the finished dish (optional)<input type="file" id="rphoto" accept="image/*"></label><button>Add recipe</button><span class="mut" id="rstat" aria-live="polite"></span></form>
- <div id="rl"></div>
+ <div class="rright"><div class="pills" id="rfl"></div><div id="rl"></div></div>
  </div>
 </section>
 
