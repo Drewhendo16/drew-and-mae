@@ -888,13 +888,46 @@ function drawJar(){const el=$('#ljar');if(!el)return;const n=notesForMe().length
 const noteMe=()=>R('who','sm')==='sd'?'Drew':'Mae',noteThem=()=>noteMe()==='Mae'?'Drew':'Mae';
 const notesForMe=()=>D.n.filter(x=>typeof x==='string'||x.f!==noteMe());
 function renderNotes(){if(!$('#nwho'))return;const me=noteMe(),them=noteThem(),mine=notesForMe().length,left=D.n.filter(x=>typeof x!=='string'&&x.f===me).length;
- $('#nwho').innerHTML='<b>I’m</b>'+['Mae','Drew'].map(n=>`<button class="g ${me===n?'on':''}" data-nw="${n}">${n}</button>`).join('');
+ $('#nwho').innerHTML=['Mae','Drew'].map(n=>`<button class="g ${me===n?'on':''}" data-nw="${n}">${n}</button>`).join('');
  $('#cnt').textContent=`${mine} note${mine===1?'':'s'} waiting for you · ${left} left for ${them}`;
  $('#nin').placeholder=`Write a note for ${them}`;drawJar()}
 $('#nwho').addEventListener('click',e=>{const b=e.target.closest('[data-nw]');if(!b)return;W('who',b.dataset.nw==='Drew'?'sd':'sm');const n=$('#note');n.textContent='Tap the jar to pull a note.';renderNotes()});
 function pullFromJar(){const f=$('#ljar .fly');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
  const pool=notesForMe(),n=$('#note');const x=pool[Math.floor(Math.random()*pool.length)];
  n.textContent=pool.length?(typeof x==='string'?x:x.t):`No notes for you yet. Ask ${noteThem()} to drop one in!`;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}
+/* love notes jar: hand-drawn line jar in butter yellow */
+let JSTYLE='line';const JINK='#f8e8a6';
+const _drawJar=drawJar;
+function slipSet(top,bottom,left,width,clip,inkOnly){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};const n=notesForMe().length;
+ const fill=Math.min(.9,.22+n*.025),tp=bottom-(bottom-top)*fill,N=Math.round((26+fill*120)*(inkOnly?.35:1));let s='';
+ for(let i=0;i<N;i++){const t=i/N,y=bottom-(bottom-tp)*t-rnd()*10+4,x=left+rnd()*width,w=24+rnd()*20,hh=16+rnd()*12,r=(rnd()-.5)*80,c=SLIP[Math.floor(rnd()*SLIP.length)];
+  const fill2=inkOnly?'var(--bg)':c,stroke=inkOnly?JINK:'#00000026';
+  s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})"><g class="sl" style="--dx:${((rnd()-.5)*22).toFixed(1)}px;--dy:${(-4-rnd()*16).toFixed(1)}px;--dr:${((rnd()-.5)*60).toFixed(0)}deg"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="1.5" fill="${fill2}" stroke="${stroke}" stroke-width="${inkOnly?1.1:.6}"/></g></g>`}
+ return `<g clip-path="url(#${clip})">${s}</g>`}
+drawJar=function(){const el=$('#ljar');if(!el)return;
+ if(JSTYLE==='glass')return _drawJar();
+ const body='M70 86 Q52 96 50 130 L50 372 Q50 396 76 398 L244 398 Q270 396 270 372 L270 130 Q268 96 250 86 Z';
+ let svg='';
+ if(JSTYLE==='line'){ // hand-drawn ink outline, like the bouquet sketch
+  svg=`<defs><clipPath id="jc"><path d="${body}"/></clipPath></defs>${slipSet(110,394,56,208,'jc',true)}
+  <path d="${body}" fill="none" stroke="${JINK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M58 140 Q55 250 58 362" fill="none" stroke="${JINK}" stroke-width="1.2" opacity=".6"/>
+  <path d="M74 74 h172 v16 h-172 Z M68 40 h184 a6 6 0 0 1 6 6 v26 a6 6 0 0 1 -6 6 h-184 a6 6 0 0 1 -6 -6 v-26 a6 6 0 0 1 6 -6Z" class="lid" fill="none" stroke="${JINK}" stroke-width="2.2"/>
+  ${Array.from({length:16},(_,i)=>`<line x1="${80+i*10.5}" y1="46" x2="${80+i*10.5}" y2="72" stroke="${JINK}" stroke-width="1" opacity=".7"/>`).join('')}
+  <rect x="104" y="150" width="112" height="40" rx="3" fill="var(--bg)" stroke="${JINK}" stroke-width="1.4"/><text x="160" y="177" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="${JINK}">love notes</text>`}
+ if(JSTYLE==='flat'){ // flat paper-cut illustration
+  svg=`<defs><clipPath id="jc"><path d="${body}"/></clipPath></defs><path d="${body}" fill="#f4f2ee" fill-opacity=".14"/>${slipSet(110,394,56,208,'jc',false)}
+  <path d="${body}" fill="none" stroke="#f4f2ee" stroke-width="6" stroke-opacity=".9"/>
+  <g class="lid"><rect x="64" y="40" width="192" height="42" rx="10" fill="#e9b949"/><rect x="64" y="40" width="192" height="12" rx="6" fill="#f3d27a"/></g>
+  <circle cx="160" cy="262" r="40" fill="#f4f2ee"/><path d="M160 278 C138 262 140 244 152 244 C158 244 160 250 160 252 C160 250 162 244 168 244 C180 244 182 262 160 278Z" fill="#c9554a"/>`}
+ if(JSTYLE==='apoth'){ // vintage apothecary jar with cork, twine and kraft tag
+  const b2='M100 110 Q96 126 82 140 Q56 166 56 210 L56 370 Q56 398 86 398 L234 398 Q264 398 264 370 L264 210 Q264 166 238 140 Q224 126 220 110 Z';
+  svg=`<defs><clipPath id="jc"><path d="${b2}"/></clipPath><linearGradient id="gl2" x1="0" x2="1"><stop offset="0" stop-color="#cfe6d6" stop-opacity=".35"/><stop offset=".2" stop-color="#cfe6d6" stop-opacity=".08"/><stop offset="1" stop-color="#cfe6d6" stop-opacity=".25"/></linearGradient></defs>
+  <path d="${b2}" fill="#cfe6d6" fill-opacity=".12"/>${slipSet(150,394,62,196,'jc',false)}<path d="${b2}" fill="url(#gl2)" stroke="#dcefe3" stroke-opacity=".75" stroke-width="2.5"/>
+  <path d="M74 200 Q70 290 74 370" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g class="lid"><path d="M106 60 L214 60 L208 112 L112 112 Z" fill="#b98a5a"/><path d="M106 60 L214 60 L212 72 L108 72 Z" fill="#cfa274"/>${Array.from({length:14},(_,i)=>`<circle cx="${118+(i*29)%92}" cy="${80+(i*13)%28}" r="1.6" fill="#8a6038" opacity=".6"/>`).join('')}</g>
+  <path d="M98 118 Q160 132 222 118" stroke="#d9c49a" stroke-width="3" fill="none"/><path d="M200 124 Q214 160 236 186" stroke="#d9c49a" stroke-width="2" fill="none"/>
+  <g transform="translate(240 200) rotate(14)"><path d="M-26 -14 h40 l12 14 l-12 14 h-40 Z" fill="#c8a97a"/><circle cx="16" cy="0" r="3" fill="#2a2a2a" opacity=".5"/><text x="-8" y="5" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#3b2a18">for you</text></g>`}
+ el.innerHTML=`<svg viewBox="0 0 320 420" aria-hidden="true">${svg}</svg><span class="fly"></span>`};
 $('#ljar').addEventListener('click',pullFromJar);
 $('#ljar').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pullFromJar()}});
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
