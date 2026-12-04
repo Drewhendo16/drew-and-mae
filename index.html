@@ -913,7 +913,7 @@ const _drawJar=drawJar;
 function slipSet(top,bottom,left,width,clip,inkOnly){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};const n=notesForMe().length;
  const fill=Math.min(.9,.22+n*.025),tp=bottom-(bottom-top)*fill,N=Math.round((26+fill*120)*(inkOnly?.35:1));let s='';
  for(let i=0;i<N;i++){const t=i/N,y=bottom-(bottom-tp)*t-rnd()*10+4,x=left+rnd()*width,w=24+rnd()*20,hh=16+rnd()*12,r=(rnd()-.5)*80,c=SLIP[Math.floor(rnd()*SLIP.length)];
-  const fill2=inkOnly?'var(--bg)':c,stroke=inkOnly?JINK:'#00000026';
+  const PARCH=['#f3e6c4','#efdcb3','#f6ecd2','#e9d6a6','#f1e2bd'],fill2=inkOnly?PARCH[Math.floor(rnd()*PARCH.length)]:c,stroke=inkOnly?JINK:'#00000026';
   s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})"><g class="sl" style="--dx:${((rnd()-.5)*22).toFixed(1)}px;--dy:${(-4-rnd()*16).toFixed(1)}px;--dr:${((rnd()-.5)*60).toFixed(0)}deg"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="1.5" fill="${fill2}" stroke="${stroke}" stroke-width="${inkOnly?1.1:.6}"/></g></g>`}
  return `<g clip-path="url(#${clip})">${s}</g>`}
 drawJar=function(){const el=$('#ljar');if(!el)return;
