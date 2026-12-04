@@ -621,6 +621,13 @@ html[data-lts="d"] .ltstamp{display:grid;place-items:center;position:absolute;bo
 #schedule .planner #sgrid .c{background:#fdf6d8}
 #schedule .planner #sgrid .c.f{background:#f3d27a}
 #recipes .fm,#recipes .rc{background-color:#f8e8a6!important}
+.rwrap{grid-template-areas:". f" "form cards";row-gap:22px}
+.rwrap .rright{display:contents}.rwrap #rfl{grid-area:f;margin:0}.rwrap #rform{grid-area:form}.rwrap #rl{grid-area:cards;align-self:start}
+@media(max-width:760px){.rwrap{grid-template-areas:"form" "f" "cards"}}
+.rwrap{grid-template-areas:"h f" "form cards"!important;row-gap:18px}
+.rwrap .rhead{grid-area:h;margin:0;align-self:center}
+.rwrap #rfl{align-self:center}
+@media(max-width:760px){.rwrap{grid-template-areas:"h" "form" "f" "cards"!important}}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -745,8 +752,8 @@ html[data-lts="d"] .ltstamp{display:grid;place-items:center;position:absolute;bo
 </section>
 
 <section id="recipes">
- <h2>Recipes</h2>
  <div class="rwrap">
+ <h2 class="rhead">Recipes</h2>
  <form class="fm" id="rform"><input type="text" id="rn" placeholder="Recipe name" required><select id="rk" aria-label="Type"><option>Cook</option><option>Bake</option></select><select id="rs" aria-label="Status"><option value="0">Want to try</option><option value="1">We’ve made it</option></select><textarea id="ri" rows="3" placeholder="Ingredients, one per line"></textarea><textarea id="rm" rows="3" placeholder="Steps or notes"></textarea><input type="text" id="rlink" placeholder="Link to the recipe (optional)" inputmode="url" autocapitalize="off" autocorrect="off"><label class="upl">Photo of the recipe or the finished dish (optional)<input type="file" id="rphoto" accept="image/*"></label><button>Add recipe</button><span class="mut" id="rstat" aria-live="polite"></span></form>
  <div class="rright"><div class="pills" id="rfl"></div><div id="rl"></div></div>
  </div>
