@@ -653,6 +653,7 @@ html[data-lts="a"] #ltform{padding:22px 26px 24px 58px;background-image:linear-g
 #reader .paper .rclose{right:14px}
 #reader .paper .ract{margin-left:-2px;margin-right:-2px}
 @media(max-width:600px){#reader .paper::before{left:18px}#reader .paper::after{right:18px}#reader .paper{padding:30px 38px 24px}}
+#schedule [hidden]{display:none!important}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -761,9 +762,9 @@ html[data-lts="a"] #ltform{padding:22px 26px 24px 58px;background-image:linear-g
  <div class="legend"><span><i class="sw sm"></i>Mae busy</span><span><i class="sw sd"></i>Drew busy</span><span><i class="sw sf"></i>Both free</span><span><i class="sw sp"></i>Planned</span></div>
  <div id="sgrid" class="sgrid" role="grid" aria-label="Weekly schedule"></div>
  <p><button class="g" id="sclear">Clear my busy times</button></p>
- <h2 style="margin-top:56px">Things to do <span class="s">together</span></h2>
- <div class="pills" id="ideas"></div>
- <form class="fm" id="ideaf"><input type="text" id="ideai" placeholder="Add an idea, like Coffee walk" required><button>Add idea</button></form>
+ <h2 style="margin-top:56px" hidden>Things to do <span class="s">together</span></h2>
+ <div class="pills" id="ideas" hidden></div>
+ <form class="fm" id="ideaf" hidden><input type="text" id="ideai" placeholder="Add an idea, like Coffee walk" required><button>Add idea</button></form>
  <h2 style="margin-top:56px">Make <span class="s">a plan</span></h2>
  <form class="fm" id="planf"><select id="plidea" aria-label="What"></select><select id="plwin" aria-label="When"></select><button>Add to our week</button><button type="button" class="g" id="surprise">Surprise us</button></form>
  <ul id="plansl"></ul>
