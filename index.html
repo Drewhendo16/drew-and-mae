@@ -565,6 +565,18 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
 .bigseal{display:inline-grid;place-items:center;width:74px;height:74px;border-radius:50%;background:#7a2232;color:#f6efd8;font-family:"Instrument Serif",serif;font-style:italic;font-size:36px;box-shadow:inset 0 0 0 5px #5a1824,0 6px 14px #0004;margin-bottom:10px}
 .ltopenl{color:var(--mut)}
 #lists .paper .phead+*{margin-top:18px}
+/* recipes: new card on the left, recipe cards on the right */
+.rwrap{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(20px,3vw,40px);align-items:start;margin-top:18px}
+.rwrap #rform{position:sticky;top:16px;margin:0;max-width:none}
+.rwrap #rl{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+#rform>*{flex:1 1 100%!important}
+.rrate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:16px 0 4px}
+.rrate span{font-family:"Courier Prime",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d4574b;width:100%;margin-bottom:4px}
+#rl .rrate button{width:26px;height:26px;padding:0!important;border-radius:50%!important;font:600 12px "Courier Prime",monospace!important;letter-spacing:0!important;border:1px solid #8a6a3a66!important;color:#8a6a3a!important;background:transparent!important}
+#rl .rrate button.fill{background:#f3d27a!important;border-color:#e9b949!important;color:#2b2a26!important}
+#rl .rrate button.on{background:#e9b949!important}
+#rl .rstar{color:#b5473d;font-weight:700}
+@media(max-width:760px){.rwrap{grid-template-columns:1fr}.rwrap #rform{position:static}}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -693,8 +705,10 @@ html[data-hl="stackleft"] #home.on .tiles a{display:flex;align-items:center;just
  <h2>Recipes</h2>
  <p class="mut">Things we’ve cooked and baked together, and things we want to try.</p>
  <div class="pills" id="rfl"></div>
+ <div class="rwrap">
  <form class="fm" id="rform"><input type="text" id="rn" placeholder="Recipe name" required><select id="rk" aria-label="Type"><option>Cook</option><option>Bake</option></select><select id="rs" aria-label="Status"><option value="0">Want to try</option><option value="1">We’ve made it</option></select><textarea id="ri" rows="3" placeholder="Ingredients, one per line"></textarea><textarea id="rm" rows="3" placeholder="Steps or notes"></textarea><input type="text" id="rlink" placeholder="Link to the recipe (optional)" inputmode="url" autocapitalize="off" autocorrect="off"><label class="upl">Photo of the recipe or the finished dish (optional)<input type="file" id="rphoto" accept="image/*"></label><button>Add recipe</button><span class="mut" id="rstat" aria-live="polite"></span></form>
  <div id="rl"></div>
+ </div>
 </section>
 
 <section id="notes">
@@ -1040,6 +1054,7 @@ const SEED_R=[{"id": "seed-hk-beef-egg-rice", "n": "Hong Kong Cafe Minced Beef &
 function seedRecipes(){if(!DATA_READY||!Array.isArray(D.r))return;const have=new Set(D.r.map(r=>String(r.id)));const add=SEED_R.filter(s=>!have.has(s.id));if(!add.length)return;D.r=add.concat(D.r);save('r')}
 let rf='all';
 function setRf(f){rf=f;render()}
+function rateR(id,n){const r=D.r.find(x=>String(x.id)===String(id));if(!r)return;r.rt=r.rt===n?0:n;save('r');const op=[...document.querySelectorAll('#rl details[open]')].map(d=>[...d.parentNode.children].indexOf(d));render();op.forEach(i=>{const d=document.querySelectorAll('#rl details')[i];if(d)d.open=true})}
 function tgR(id){const r=D.r.find(x=>String(x.id)===String(id));r.s=r.s?0:1;save('r');render()}
 function delR(id){const x=D.r.find(r=>String(r.id)===String(id));if(x&&String(x.id).startsWith('seed-')){x.hide=1;save('r');render();return}D.r=D.r.filter(r=>String(r.id)!==String(id));save('r');render();if(x&&x.p&&!x.p.startsWith('data:'))dropPhoto(x.p)}
 /* recipe photos, stored in Supabase behind the password */
@@ -1057,7 +1072,7 @@ $('#rform').addEventListener('submit',async e=>{e.preventDefault();const n=$('#r
 function renderR(){
  $('#rfl').innerHTML=[['all','Everything'],['0','Want to try'],['1','We’ve made it']].map(([f,l])=>`<button class="g ${f===rf?'on':''}" onclick="setRf('${f}')">${l}</button>`).join('');
  seedRecipes();const l=D.r.filter(r=>!r.hide&&(rf==='all'||String(r.s)===rf));
- $('#rl').innerHTML=l.length?l.map(r=>`<details class="rc"><summary><span class="rsum">${r.p?`<img class="rthumb" data-ph="${esc(r.p)}" alt="">`:''}<span>${esc(r.n)}</span></span><span class="tag">${esc(r.k)}, ${r.s?'made it':'want to try'}</span></summary>${r.u&&/^https?:\/\//.test(r.u)?`<a class="rlink" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Open the recipe ↗</a>`:''}${r.p?`<img class="rimg" data-ph="${esc(r.p)}" alt="Photo of ${esc(r.n)}" loading="lazy">`:''}${r.i?`<h4>Ingredients</h4><p class="jt">${esc(r.i)}</p>`:''}${r.m?`<h4>Steps and notes</h4><p class="jt">${esc(r.m)}</p>`:''}<div class="ra"><button class="g" onclick="tgR('${esc(String(r.id))}')">${r.s?'Move back to want to try':'Mark as made'}</button><button class="g" onclick="delR('${esc(String(r.id))}')">Delete</button></div></details>`).join(''):'<p class="empty">No recipes here yet. Add the first one above.</p>';
+ $('#rl').innerHTML=l.length?l.map(r=>`<details class="rc"><summary><span class="rsum">${r.p?`<img class="rthumb" data-ph="${esc(r.p)}" alt="">`:''}<span>${esc(r.n)}</span></span><span class="tag">${esc(r.k)}, ${r.s?'made it':'want to try'}${r.s&&r.rt?` · <b class="rstar">${r.rt}/10</b>`:''}</span></summary>${r.s?`<div class="rrate" role="group" aria-label="Our rating out of 10"><span>Our rating</span>${Array.from({length:10},(_,k)=>`<button class="${r.rt===k+1?'on':''} ${r.rt>k?'fill':''}" aria-label="${k+1} out of 10" onclick="rateR('${esc(String(r.id))}',${k+1})">${k+1}</button>`).join('')}</div>`:''}${r.u&&/^https?:\/\//.test(r.u)?`<a class="rlink" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Open the recipe ↗</a>`:''}${r.p?`<img class="rimg" data-ph="${esc(r.p)}" alt="Photo of ${esc(r.n)}" loading="lazy">`:''}${r.i?`<h4>Ingredients</h4><p class="jt">${esc(r.i)}</p>`:''}${r.m?`<h4>Steps and notes</h4><p class="jt">${esc(r.m)}</p>`:''}<div class="ra"><button class="g" onclick="tgR('${esc(String(r.id))}')">${r.s?'Move back to want to try':'Mark as made'}</button><button class="g" onclick="delR('${esc(String(r.id))}')">Delete</button></div></details>`).join(''):'<p class="empty">No recipes here yet. Add the first one on the card to the left.</p>';
  hydratePhotos($('#rl'));
 }
 function render2(){renderR();renderS();renderG();renderL();renderBooks();
