@@ -755,6 +755,8 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
 /* list title tag on each opened list */
 .paper .ptagw{text-align:center;padding:22px 16px 4px;position:relative;z-index:1}
 .paper .ptag{display:inline-block;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(13px,1.6vw,16px);letter-spacing:.16em;text-transform:uppercase;background:#1f3a2a;color:#e9b949;border:1px solid #e9b949;outline:1px solid #1f3a2a;border-radius:6px;padding:10px 20px;box-shadow:0 3px 0 #10221a}
+#lists form.addcov,#lists form.addcov:hover,#lists form.addcov:focus-within{background:#ece0a9!important;opacity:1!important}
+#lists form.addcov input{background:#fffaf0!important;color:#3c2f17!important;font-family:"Courier Prime",monospace!important}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -1037,7 +1039,7 @@ function openBook(k){const s=$('#lists');if(!s)return;const c=clFind(k);CUR_CL=c
 let CUR_CL=null,ADDING_CL=false;
 const clFind=k=>k&&k.startsWith('c-')?(D.cl||[]).find(c=>!c.hide&&'c-'+c.id===k):null;
 function clCovers(){return (D.cl||[]).filter(c=>!c.hide).map(c=>{const L=c.items||[],dn=L.filter(x=>x.d).length;return `<a class="cover" href="#lists/c-${esc(c.id)}"><span class="ct">${esc(c.t)}</span><ul>${L.slice(0,7).map(x=>`<li class="${x.d?'dn':''}">${esc(x.t)}</li>`).join('')}</ul><span class="cnum">${dn} of ${L.length} done</span></a>`}).join('')
- +(ADDING_CL?`<form class="cover addcov on" id="clnew"><label for="clnewi" class="ct">New list</label><input type="text" id="clnewi" placeholder="Name it, like Places to travel" maxlength="40" required><button>Create list</button><button type="button" class="g" id="clcancel">Cancel</button></form>`
+ +(ADDING_CL?`<form class="cover addcov on" id="clnew"><label for="clnewi" class="ct">New list</label><input type="text" id="clnewi" placeholder="Name your list" maxlength="40" required><button>Create list</button><button type="button" class="g" id="clcancel">Cancel</button></form>`
  :`<button type="button" class="cover addcov" id="addlist"><span class="plus" aria-hidden="true">+</span><span>Add a list</span></button>`)}
 function renderCL(){const c=(D.cl||[]).find(x=>x.id===CUR_CL);if(!c)return;const L=c.items||(c.items=[]);
  $('#clname').textContent=c.t;$('#clcount').textContent=`${L.filter(x=>x.d).length}/${L.length}`;
