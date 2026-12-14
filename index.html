@@ -706,6 +706,28 @@ html[data-lpf="film"] #lists .lphotos::before{top:9px}html[data-lpf="film"] #lis
 html[data-lpf="film"] #lists .lphotos .lph{border-radius:3px}
 html[data-lpf="mat"] #lists .lphotos{gap:clamp(12px,2vw,26px);padding:0 clamp(12px,2vw,26px);box-sizing:border-box}
 html[data-lpf="mat"] #lists .lphotos .lph{border:3px solid #e9b949;outline:10px solid #f8e8a6;outline-offset:0;margin:10px;box-shadow:0 0 0 11px #c9a646}
+/* smaller words on the list covers */
+#lists .cover ul li{font-size:11px!important;letter-spacing:0}
+/* dark photo band */
+html[data-lpf="dark"] #lists .lphotos{gap:10px;background:#151a16;padding:14px 10px;box-sizing:border-box}
+html[data-lpf="dark"] #lists .lphotos .lph{border-radius:3px}
+/* list layouts: offset and dispersed */
+html[data-lbl="stagger"] #lists .books{padding-bottom:46px}
+html[data-lbl="stagger"] #lists .books>*:nth-child(even){translate:0 46px}
+html[data-lbl="scatter"] #lists .books{padding:10px 0 40px}
+html[data-lbl="scatter"] #lists .books>*:nth-child(5n+1){rotate:-3deg;translate:0 12px}
+html[data-lbl="scatter"] #lists .books>*:nth-child(5n+2){rotate:2.2deg;translate:0 44px}
+html[data-lbl="scatter"] #lists .books>*:nth-child(5n+3){rotate:-1.2deg;translate:0 -4px}
+html[data-lbl="scatter"] #lists .books>*:nth-child(5n+4){rotate:3deg;translate:0 34px}
+html[data-lbl="scatter"] #lists .books>*:nth-child(5n){rotate:-2deg;translate:0 8px}
+html[data-lbl="spread"] #lists .books{grid-template-columns:repeat(auto-fit,minmax(150px,180px))!important;justify-content:space-between!important;column-gap:clamp(22px,5vw,80px)!important;row-gap:70px!important;padding:0 0 60px;width:min(1240px,calc(100vw - 32px));margin-left:50%!important;transform:translateX(-50%)}
+html[data-lbl="spread"] #lists .books>*:nth-child(4n+1){translate:0 0;rotate:-2deg}
+html[data-lbl="spread"] #lists .books>*:nth-child(4n+2){translate:0 70px;rotate:1.5deg}
+html[data-lbl="spread"] #lists .books>*:nth-child(4n+3){translate:0 20px;rotate:-1deg}
+html[data-lbl="spread"] #lists .books>*:nth-child(4n){translate:0 90px;rotate:2.5deg}
+@media(max-width:600px){html[data-lbl] #lists .books>*{translate:none!important}html[data-lbl] #lists .books{transform:none;margin-left:0!important;width:auto}}
+@media(prefers-reduced-motion:reduce){#lists .cover{transition:none}}
+@media(max-width:600px){#lists .books{grid-template-columns:1fr 1fr!important;gap:16px!important}}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
