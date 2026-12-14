@@ -752,6 +752,9 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
 #lists .cover ul li::before{top:6.5px!important;width:6px!important;height:6px!important}
 @media(max-width:600px){#lists .cover ul li:nth-child(n+6){display:none}}
 #lists .cover ul li:nth-child(n+7){display:none}
+/* list title tag on each opened list */
+.paper .ptagw{text-align:center;padding:22px 16px 4px;position:relative;z-index:1}
+.paper .ptag{display:inline-block;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(13px,1.6vw,16px);letter-spacing:.16em;text-transform:uppercase;background:#1f3a2a;color:#e9b949;border:1px solid #e9b949;outline:1px solid #1f3a2a;border-radius:6px;padding:10px 20px;box-shadow:0 3px 0 #10221a}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -817,6 +820,7 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
  <div class="book" data-book="bucket">
   <a class="back" href="#lists">← All lists</a>
   <div class="paper">
+   <div class="ptagw"><span class="ptag">Bucket list</span></div>
    <div class="phead"><span>No. 01</span><span data-count="bucket"></span></div>
  <form class="add" data-f="b"><input type="text" placeholder="Something we want to do together" required><button>Add to list</button></form>
  <ul id="bl"></ul>
@@ -825,6 +829,7 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
  <div class="book" data-book="watch">
   <a class="back" href="#lists">← All lists</a>
   <div class="paper">
+   <div class="ptagw"><span class="ptag">Watch · read</span></div>
    <div class="phead"><span>No. 02</span><span data-count="watch"></span></div>
  <div class="pills" id="mf"></div>
  <form class="add" data-f="m"><input type="text" placeholder="A show, movie or book" required><select aria-label="Type"><option value="watch">Watch</option><option value="read">Read</option></select><button>Add</button></form>
@@ -835,6 +840,7 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
  <div class="book" data-book="dates">
   <a class="back" href="#lists">← All lists</a>
   <div class="paper">
+   <div class="ptagw"><span class="ptag">Date ideas</span></div>
    <div class="phead"><span>No. 03</span><span data-count="dates"></span></div>
   <form class="fm" id="df"><input type="text" id="di" placeholder="A date idea" required><select id="dc" aria-label="Type"><option>Cozy</option><option>Outdoors</option><option>Out &amp; about</option><option>Food</option><option>Active</option></select><button>Add idea</button></form>
  <ul id="dl"></ul>
@@ -844,6 +850,7 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
  <div class="book" data-book="geek">
   <a class="back" href="#lists">← All lists</a>
   <div class="paper">
+   <div class="ptagw"><span class="ptag">Geek outs</span></div>
    <div class="phead"><span>No. 04</span><span data-count="geek"></span></div>
  <div class="pills" id="gof"></div>
  <form class="fm" id="gofm"><input type="text" id="got" placeholder="A topic to geek out about" required><select id="gow" aria-label="Whose geek out is it"><option>Mae</option><option>Drew</option></select><textarea id="gon" rows="2" placeholder="Notes, links, or the best part (optional)"></textarea><button>Add topic</button></form>
@@ -854,7 +861,8 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
  <div class="book" data-book="custom">
   <a class="back" href="#lists">← All lists</a>
   <div class="paper">
-   <div class="phead"><span id="clname"></span><span id="clcount"></span></div>
+   <div class="ptagw"><span class="ptag" id="clname"></span></div>
+   <div class="phead"><span>Our list</span><span id="clcount"></span></div>
  <form class="fm" id="clf"><input type="text" id="cli" placeholder="Add something to this list" required><button>Add to list</button></form>
  <ul id="cll"></ul>
  <div class="jar"><button class="g" id="cldel">Delete this list</button></div>
