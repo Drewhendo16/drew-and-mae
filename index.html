@@ -670,6 +670,21 @@ html[data-nfx="flutter"] .nfly.on .nfc{animation:nf-flut 1.3s cubic-bezier(.3,.7
 html[data-nfx="flip"] .nfly.on .nfc{animation:nf-flip 1s cubic-bezier(.25,.8,.3,1) both}
 @keyframes nf-flip{0%{transform:translate(var(--fx),var(--fy)) scale(.1) rotateY(540deg)}100%{transform:none;rotate:-2deg}}
 @media(prefers-reduced-motion:reduce){.nfly.on .nfc{animation:none!important}}
+/* slimmer list covers + add a list */
+.books{grid-template-columns:repeat(auto-fit,minmax(160px,205px))!important;justify-content:center;margin-left:0!important;margin-right:0!important}
+#lists .addcov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:inherit;cursor:pointer;background:transparent!important;color:#ece0a9;border:2px dashed #ece0a9aa;box-shadow:none;border-radius:3px;width:100%}
+#lists .addcov::before,#lists .addcov::after{content:none}
+#lists .addcov .plus{font:300 54px/1 "Instrument Serif",serif}
+#lists .addcov span:last-child{font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+#lists .addcov:hover{background:#ece0a914!important}
+#lists form.addcov{background:#ece0a9!important;color:#5b4a2b;border:0;padding:20px 16px;justify-content:center;cursor:default}
+#lists form.addcov:hover{transform:none}
+#lists form.addcov .ct{margin:0 0 4px}
+#lists form.addcov input{width:100%;box-sizing:border-box;border-color:#5b4a2b;color:#5b4a2b;font-size:14px;padding:8px 12px}
+#lists form.addcov input::placeholder{color:#8f7f55}
+#lists form.addcov button{width:100%;background:#5b4a2b;color:#ece0a9;border-color:#5b4a2b;padding:8px}
+#lists form.addcov button.g{background:transparent;color:#5b4a2b}
+#clname{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -769,6 +784,15 @@ html[data-nfx="flip"] .nfly.on .nfc{animation:nf-flip 1s cubic-bezier(.25,.8,.3,
  <div class="jar"><button id="pickgo">Pick a topic</button><div class="note s" id="gopick" aria-live="polite"></div></div>
   </div>
  </div>
+ <div class="book" data-book="custom">
+  <a class="back" href="#lists">← All lists</a>
+  <div class="paper">
+   <div class="phead"><span id="clname"></span><span id="clcount"></span></div>
+ <form class="fm" id="clf"><input type="text" id="cli" placeholder="Add something to this list" required><button>Add to list</button></form>
+ <ul id="cll"></ul>
+ <div class="jar"><button class="g" id="cldel">Delete this list</button></div>
+  </div>
+ </div>
 </section>
 
 <section id="schedule">
@@ -835,10 +859,10 @@ const MOREUS=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBA
 const SAMPLE=[];
 const D={b:R('b',[{t:"Sunrise hike together",d:0},{t:"A weekend road trip",d:0}]),
  m:R('m',[{t:"A show we binge together",k:"watch",d:0},{t:"A book we read side by side",k:"read",d:0}]),
-   n:R('n',[]),r:R('r',[]),go:R('go',[]),sm:R('sm',{}),sd:R('sd',{}),pl:R('pl',[]),pi:R('pi',['Study date','Go out to eat','Watch a movie']),
+   n:R('n',[]),r:R('r',[]),go:R('go',[]),cl:R('cl',[]),sm:R('sm',{}),sd:R('sd',{}),pl:R('pl',[]),pi:R('pi',['Study date','Go out to eat','Watch a movie']),
  dt:R('dt',[{t:"Cook a new recipe together",c:"Food",d:0},{t:"Picnic and a long walk",c:"Outdoors",d:0},{t:"Stargaze somewhere dark",c:"Outdoors",d:0},{t:"Karaoke night, round two",c:"Out & about",d:0},{t:"Go to a game",c:"Out & about",d:0},{t:"Blanket-fort movie night",c:"Cozy",d:0},{t:"Build something together at the kitchen table",c:"Cozy",d:0},{t:"Try a new workout together",c:"Active",d:0},{t:"Thrift shops and coffee",c:"Out & about",d:0}])};
 /* Saving: everything lives in the page's database so it persists and both of us see it. localStorage is only a fallback copy. */
-const SHARED=['b','m','n','r','dt','since','sm','sd','pl','pi','go'];
+const SHARED=['b','m','n','r','dt','since','sm','sd','pl','pi','go','cl'];
 const SB_URL='https://quzvrqsjfntlooezgivo.supabase.co',SB_KEY='sb_publishable_3Onif-yYHPw_NQ0bgIW1MQ_aMsYpce-';
 let PW=null;try{PW=localStorage.getItem('hqpw')}catch(e){}
 const busy={},dirty={},touched={};
@@ -931,9 +955,35 @@ const li=(k,i,x,extra='')=>`<li class="${x.d?'done':''}"><label><input type="che
 const BOOKS=[{k:'bucket',d:'b',t:'bucket list',c:'#efe9da',ck:'#8a6a2a',over:'someday'},{k:'watch',d:'m',t:'watch · read',c:'#dde3ea',ck:'#3c5e7a',over:'slow nights'},{k:'dates',d:'dt',t:'date ideas',c:'#e5e0ec',ck:'#6a5287',over:'where to next'},{k:'geek',d:'go',t:'geek outs',c:'#f0dcdc',ck:'#9a4b4b',over:'tell me everything'}];
 const isDone=(b,x)=>b.d==='go'?!!x.h:!!x.d;
 function renderBooks(){const el=$('#lbooks');if(!el)return;
- el.innerHTML=BOOKS.map(b=>{const L=D[b.d]||[],dn=L.filter(x=>isDone(b,x)).length;return `<a class="cover" href="#lists/${b.k}"><span class="ct">${esc(b.t)}</span><ul>${L.slice(0,7).map(x=>`<li class="${isDone(b,x)?'dn':''}">${esc(x.t)}</li>`).join('')}</ul><span class="cnum">${dn} of ${L.length} done</span></a>`}).join('');
+ el.innerHTML=BOOKS.map(b=>{const L=D[b.d]||[],dn=L.filter(x=>isDone(b,x)).length;return `<a class="cover" href="#lists/${b.k}"><span class="ct">${esc(b.t)}</span><ul>${L.slice(0,7).map(x=>`<li class="${isDone(b,x)?'dn':''}">${esc(x.t)}</li>`).join('')}</ul><span class="cnum">${dn} of ${L.length} done</span></a>`}).join('')+clCovers();
  BOOKS.forEach(b=>{const c=document.querySelector(`[data-count="${b.k}"]`);if(c){const L=D[b.d]||[];c.textContent=`${L.filter(x=>isDone(b,x)).length}/${L.length}`}})}
-function openBook(k){const s=$('#lists');if(!s)return;const ok=BOOKS.some(b=>b.k===k);s.classList.toggle('open',ok);s.querySelectorAll('.book').forEach(b=>b.classList.toggle('on',ok&&b.dataset.book===k))}
+function openBook(k){const s=$('#lists');if(!s)return;const c=clFind(k);CUR_CL=c?c.id:null;const ok=BOOKS.some(b=>b.k===k)||!!c;s.classList.toggle('open',ok);s.querySelectorAll('.book').forEach(b=>b.classList.toggle('on',ok&&b.dataset.book===(c?'custom':k)));if(c)renderCL()}
+/* lists you add yourselves */
+let CUR_CL=null,ADDING_CL=false;
+const clFind=k=>k&&k.startsWith('c-')?(D.cl||[]).find(c=>'c-'+c.id===k):null;
+function clCovers(){return (D.cl||[]).map(c=>{const L=c.items||[],dn=L.filter(x=>x.d).length;return `<a class="cover" href="#lists/c-${esc(c.id)}"><span class="ct">${esc(c.t)}</span><ul>${L.slice(0,7).map(x=>`<li class="${x.d?'dn':''}">${esc(x.t)}</li>`).join('')}</ul><span class="cnum">${dn} of ${L.length} done</span></a>`}).join('')
+ +(ADDING_CL?`<form class="cover addcov on" id="clnew"><label for="clnewi" class="ct">New list</label><input type="text" id="clnewi" placeholder="Name it, like Places to travel" maxlength="40" required><button>Create list</button><button type="button" class="g" id="clcancel">Cancel</button></form>`
+ :`<button type="button" class="cover addcov" id="addlist"><span class="plus" aria-hidden="true">+</span><span>Add a list</span></button>`)}
+function renderCL(){const c=(D.cl||[]).find(x=>x.id===CUR_CL);if(!c)return;const L=c.items||(c.items=[]);
+ $('#clname').textContent=c.t;$('#clcount').textContent=`${L.filter(x=>x.d).length}/${L.length}`;
+ $('#cll').innerHTML=L.length?L.map((x,i)=>`<li class="${x.d?'done':''}"><label><input type="checkbox" ${x.d?'checked':''} data-clt="${i}"><span class="it">${esc(x.t)}</span></label><button class="ed" aria-label="Edit" data-cle="${i}">✎</button><button class="x" aria-label="Remove" data-clr="${i}">×</button></li>`).join(''):'<p class="empty">Nothing on this list yet.</p>';
+ const d=$('#cldel');d.textContent='Delete this list';delete d.dataset.sure}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#addlist')){ADDING_CL=true;renderBooks();const i=$('#clnewi');if(i)i.focus();return}
+ if(e.target.closest('#clcancel')){ADDING_CL=false;renderBooks();return}
+ const c=(D.cl||[]).find(x=>x.id===CUR_CL);if(!c)return;
+ const t=e.target.closest('[data-clt],[data-clr],[data-cle],#cldel');if(!t||!t.closest('[data-book="custom"]'))return;
+ if(t.id==='cldel'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap again to delete it for good';return}
+  D.cl=D.cl.filter(x=>x.id!==c.id);save('cl');location.hash='#lists';renderBooks();return}
+ if(t.dataset.clt!==undefined){const x=c.items[+t.dataset.clt];x.d=x.d?0:1;save('cl');renderCL();renderBooks();return}
+ if(t.dataset.clr!==undefined){e.preventDefault();c.items.splice(+t.dataset.clr,1);save('cl');renderCL();renderBooks();return}
+ if(t.dataset.cle!==undefined){e.preventDefault();const ix=+t.dataset.cle,item=c.items[ix],span=t.closest('li').querySelector('.it');
+  const inp=document.createElement('input');inp.className='editin';inp.value=item.t;inp.setAttribute('aria-label','Edit item');span.replaceWith(inp);inp.focus();inp.select();let done=false;
+  const fin=keep=>{if(done)return;done=true;const v=inp.value.trim();if(keep&&v&&v!==item.t){item.t=v;save('cl')}renderCL();renderBooks()};
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();fin(true)}if(ev.key==='Escape')fin(false)});inp.addEventListener('blur',()=>fin(true));inp.addEventListener('click',ev=>ev.preventDefault())}});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='clnew'){e.preventDefault();const t=$('#clnewi').value.trim();if(!t)return;const id=Date.now().toString(36);(D.cl=D.cl||[]).push({id,t,items:[]});save('cl');ADDING_CL=false;renderBooks();location.hash='#lists/c-'+id}
+ if(e.target.id==='clf'){e.preventDefault();const c=(D.cl||[]).find(x=>x.id===CUR_CL),i=$('#cli'),t=i.value.trim();if(!c||!t)return;(c.items=c.items||[]).push({t,d:0});save('cl');i.value='';renderCL();renderBooks()}});
 /* edit an item in place: tap ✎, change the words, press Enter (Escape cancels) */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ed]');if(!t)return;e.preventDefault();e.stopPropagation();
  const [k,ix]=t.dataset.ed.split(':');const item=k==='go'?D.go.find(g=>String(g.id)===ix):D[k][+ix];if(!item)return;
