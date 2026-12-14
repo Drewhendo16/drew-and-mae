@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-nfx="grow" data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
+<html data-lbl="scatter" data-nfx="grow" data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drew &amp; Mae</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Caveat:wght@500&family=Pinyon+Script&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Instrument+Serif:ital@0;1&display=swap">
@@ -728,6 +728,13 @@ html[data-lbl="spread"] #lists .books>*:nth-child(4n){translate:0 90px;rotate:2.
 @media(max-width:600px){html[data-lbl] #lists .books>*{translate:none!important}html[data-lbl] #lists .books{transform:none;margin-left:0!important;width:auto}}
 @media(prefers-reduced-motion:reduce){#lists .cover{transition:none}}
 @media(max-width:600px){#lists .books{grid-template-columns:1fr 1fr!important;gap:16px!important}}
+/* filled tag colours */
+html[data-lct="fill"][data-lcf="pine"] #lists .cover .ct{background:#1f3a2a;border-color:#1f3a2a;color:#f8e8a6;box-shadow:0 2px 0 #10221a}
+html[data-lct="fill"][data-lcf="honey"] #lists .cover .ct{background:#e9b949;border-color:#c99a2e;color:#1f3a2a;box-shadow:0 2px 0 #b8892a}
+html[data-lct="fill"][data-lcf="night"] #lists .cover .ct{background:#151a16;border-color:#151a16;color:#e9b949;box-shadow:0 2px 0 #000}
+html[data-lct="fill"][data-lcf="kraft"] #lists .cover .ct{background:#c8a97a;border-color:#a8895a;color:#1f3a2a;box-shadow:0 2px 0 #8f744a}
+html[data-lct="fill"][data-lcf="emerald"] #lists .cover .ct{background:#2e6b4a;border-color:#2e6b4a;color:#fff6d2;box-shadow:0 2px 0 #1f4a33}
+html[data-lct="fill"][data-lcf="pinehoney"] #lists .cover .ct{background:#1f3a2a;border:1px solid #e9b949;outline:1px solid #1f3a2a;color:#e9b949;box-shadow:0 2px 0 #10221a}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
