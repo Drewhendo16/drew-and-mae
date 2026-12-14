@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-lbl="scatter" data-nfx="grow" data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
+<html data-lbl="scatter" data-lct="fill" data-lcf="pinehoney" data-nfx="grow" data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drew &amp; Mae</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Caveat:wght@500&family=Pinyon+Script&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Instrument+Serif:ital@0;1&display=swap">
@@ -735,6 +735,18 @@ html[data-lct="fill"][data-lcf="night"] #lists .cover .ct{background:#151a16;bor
 html[data-lct="fill"][data-lcf="kraft"] #lists .cover .ct{background:#c8a97a;border-color:#a8895a;color:#1f3a2a;box-shadow:0 2px 0 #8f744a}
 html[data-lct="fill"][data-lcf="emerald"] #lists .cover .ct{background:#2e6b4a;border-color:#2e6b4a;color:#fff6d2;box-shadow:0 2px 0 #1f4a33}
 html[data-lct="fill"][data-lcf="pinehoney"] #lists .cover .ct{background:#1f3a2a;border:1px solid #e9b949;outline:1px solid #1f3a2a;color:#e9b949;box-shadow:0 2px 0 #10221a}
+/* divider above the list photos */
+html[data-lpd] #lists .lphotos{position:relative;overflow:visible}
+html[data-lpd] #lists .lphotos::before,html[data-lpd] #lists .lphotos::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+html[data-lpd="honey"] #lists .lphotos{border-top:4px solid #e9b949}
+html[data-lpd="honey"] #lists .lphotos::before,html[data-lpd="honey"] #lists .lphotos::after{content:none}
+html[data-lpd="double"] #lists .lphotos::before{top:-16px;height:9px;border-top:2px solid #f8e8a6;border-bottom:1px solid #f8e8a6}
+html[data-lpd="dots"] #lists .lphotos::before{top:-18px;height:6px;background:radial-gradient(circle,#e9b949 2.4px,transparent 2.8px) 0 50%/16px 6px repeat-x}
+html[data-lpd="scallop"] #lists .lphotos::before{top:-13px;height:14px;background:radial-gradient(circle at 50% 100%,#e9b949 9px,transparent 9.5px) 0 0/22px 14px repeat-x}
+html[data-lpd="ornament"] #lists .lphotos::before{top:-22px;height:1px;background:linear-gradient(90deg,transparent 2%,#e9b949 2% 47.5%,transparent 47.5% 52.5%,#e9b949 52.5% 98%,transparent 98%)}
+html[data-lpd="ornament"] #lists .lphotos::after{top:-36px;left:50%;right:auto;width:28px;height:28px;margin-left:-14px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 23C6 17 3 13 3 9.5A5 5 0 0 1 14 7a5 5 0 0 1 11 2.5C25 13 22 17 14 23z' fill='%23e9b949'/%3E%3C/svg%3E")}
+html[data-lpd="wave"] #lists .lphotos::before{top:-20px;height:14px;background:no-repeat 0 0/100% 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q 25 0 50 7 T 100 7 T 150 7 T 200 7 T 250 7 T 300 7 T 350 7 T 400 7 T 450 7 T 500 7 T 550 7 T 600 7 T 650 7 T 700 7 T 750 7 T 800 7 T 850 7 T 900 7 T 950 7 T 1000 7 T 1050 7 T 1100 7 T 1150 7 T 1200 7' fill='none' stroke='%23e9b949' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M12 4l-7 10h4l-6 9h5l-5 7h18l-5-7h5l-6-9h4z M42 10l-5 7h3l-5 7h4l-4 6h14l-4-6h4l-5-7h3z' fill='%23e9b949' opacity='.9'/%3E%3C/svg%3E") 0 100%/60px 30px repeat-x}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
