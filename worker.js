@@ -87,6 +87,30 @@ function firstImage(img) {
   return img.url || img.contentUrl || '';
 }
 
+function caption(desc) {
+  let t = String(desc || '');
+  const q = t.match(/:\s*["“]([\s\S]+)["”]\s*\.?\s*$/);   // '12 likes - user on Dec 1, 2026: "caption"'
+  if (q) t = q[1];
+  t = t.replace(/\r/g, '');
+  const lines = t.split(/\n|(?:^|\s)[•▪◦·]\s*|(?<=[.!])\s+(?=\d+[.)]\s)/).map(x => x.replace(/^[\s\-–*✅✔️🔸🔹▪️•·]+/u, '').trim()).filter(Boolean);
+  const ingAt = lines.findIndex(l => /^(ingredients?|you(?:'|’)ll need|what you need)\b/i.test(l));
+  const stepAt = lines.findIndex(l => /^(instructions?|directions?|method|steps?|how to make( it)?|recipe)\b\s*:?/i.test(l));
+  const name = (lines[0] || '').replace(/[#@]\S+/g, '').replace(/[:\s]+$/, '').slice(0, 90);
+  const take = (from, to) => from < 0 ? [] : lines.slice(from + 1, to > from ? to : undefined)
+    .map(l => l.replace(/^\d+[.)]\s*/, '')).filter(l => !/^#|^(follow|save|share|tag|comment|link in bio)/i.test(l)).slice(0, 60);
+  let ingredients = [], steps = [];
+  if (ingAt >= 0) {
+    // "Ingredients: a, b, c" on one line
+    const inline = lines[ingAt].replace(/^(ingredients?|you(?:'|’)ll need|what you need)\s*:?\s*/i, '');
+    ingredients = (inline ? inline.split(/,\s*/) : []).concat(take(ingAt, stepAt > ingAt ? stepAt : -1));
+  }
+  if (stepAt >= 0) {
+    const inline = lines[stepAt].replace(/^(instructions?|directions?|method|steps?|how to make( it)?|recipe)\s*:?\s*/i, '');
+    steps = (inline ? [inline] : []).concat(take(stepAt, ingAt > stepAt ? ingAt : -1));
+  }
+  return { name, text: t.trim(), ingredients: ingredients.filter(Boolean), steps: steps.filter(Boolean) };
+}
+
 function absUrl(u, base) {
   if (!u) return '';
   try { const x = new URL(u, base); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : ''; } catch { return ''; }
@@ -138,8 +162,13 @@ async function recipe(u) {
     });
   }
   if (!ogTitle && !ogDesc) return json({ ok: false, why: 'nothing' });
+  // Instagram/TikTok style: pull the recipe out of the post's caption
+  const cap = caption(ogDesc);
+  if (cap.ingredients.length || cap.steps.length) {
+    return json({ ok: true, found: 'recipe', name: cap.name || ogTitle.slice(0, 140), description: '', ingredients: cap.ingredients, steps: cap.steps, image: absUrl(ogImg, link), bake: /\b(cakes?|cookies?|brownies?|breads?|muffins?|pies?|desserts?)\b/i.test(cap.name + ' ' + ogTitle) });
+  }
   const img = absUrl(ogImg, link);
-  return json({ ok: true, found: 'preview', name: ogTitle.slice(0, 140), description: ogDesc.slice(0, 2500), ingredients: [], steps: [], image: img, bake: /\b(cakes?|cookies?|brownies?|breads?|muffins?|pies?|desserts?)\b/i.test(ogTitle) });
+  return json({ ok: true, found: 'preview', name: (cap.name && /instagram|tiktok/i.test(ogTitle) ? cap.name : ogTitle).slice(0, 140), description: (cap.text || ogDesc).slice(0, 2500), ingredients: [], steps: [], image: img, bake: /\b(cakes?|cookies?|brownies?|breads?|muffins?|pies?|desserts?)\b/i.test(ogTitle) });
 }
 
 async function image(u) {
