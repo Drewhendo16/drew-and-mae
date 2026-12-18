@@ -775,6 +775,8 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
 #rl .redit .ra button:first-child{background:#1f3a2a;color:#e9b949;border-color:#1f3a2a}
 #rl .redit input:not([type=file]):not([type=checkbox]),#rl .redit select{height:40px!important;min-height:0!important;max-height:40px}
 #rl .redit textarea{height:auto!important;min-height:110px!important}
+/* no status bar or buttons at the bottom of the screen */
+#bgpick{display:none!important}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -1318,6 +1320,12 @@ async function fromLink(){const st=$('#rqstat'),b=$('#rqgo'),u=cleanLink($('#rq'
  const first=$('#rl details');if(first)first.open=true;
  st.textContent=d&&d.found==='recipe'?`Added “${rec.n}” with its ingredients and steps.`:d&&d.ok?`Added “${rec.n}”. That site only shares a preview, so the card has what it shows plus the link.`:`Added the link as “${rec.n}”. That page wouldn’t share its recipe, so open the card to fill in the rest.`}
 $('#rqgo').addEventListener('click',fromLink);
+/* links sent from the iPhone share sheet arrive as #add=<link> */
+let ADD_BUSY=false;
+function checkAddLink(){if(!DATA_READY||ADD_BUSY)return;const m=location.hash.match(/^#add=(.+)$/);if(!m)return;let u='';try{u=decodeURIComponent(m[1])}catch(e){u=m[1]}
+ ADD_BUSY=true;history.replaceState(null,'',location.pathname+location.search+'#recipes');if(typeof route==='function')route();if(rf==='1')rf='all';
+ $('#rq').value=u;Promise.resolve(fromLink()).finally(()=>{ADD_BUSY=false;const s=$('#recipes');if(s)s.scrollIntoView({block:'start'})})}
+window.addEventListener('hashchange',checkAddLink);
 $('#rq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fromLink()}});
 $('#rform').addEventListener('submit',async e=>{e.preventDefault();const n=$('#rn').value.trim();if(!n)return;const btn=$('#rform button'),st=$('#rstat'),f=$('#rphoto').files[0];btn.disabled=true;
  let ph='';if(f){st.textContent='Adding the photo…';const b=await smallPhoto(f,1200,.8);if(!b){st.textContent='That photo couldn’t be read. Try a JPG or PNG.'}else{try{ph=await savePhoto(b)}catch(err){st.textContent='The photo couldn’t be saved, but the recipe was.'}}}
@@ -1348,6 +1356,7 @@ function renderR(){
  seedRecipes();const l=D.r.filter(r=>!r.hide&&(rf==='all'||String(r.s)===rf));
  $('#rl').innerHTML=l.length?l.map(r=>`<details class="rc" data-id="${esc(String(r.id))}"><summary><span class="rsum">${r.p?`<img class="rthumb" data-ph="${esc(r.p)}" alt="">`:''}<span>${esc(r.n)}</span></span><span class="tag">${esc(r.k)}, ${r.s?'made it':'want to try'}${r.s&&r.rt?` · <b class="rstar">${r.rt}/10</b>`:''}</span></summary>${r.s?`<div class="rrate" role="group" aria-label="Our rating out of 10"><span>Our rating</span>${Array.from({length:10},(_,k)=>`<button class="${r.rt===k+1?'on':''} ${r.rt>k?'fill':''}" aria-label="${k+1} out of 10" onclick="rateR('${esc(String(r.id))}',${k+1})">${k+1}</button>`).join('')}</div>`:''}${r.u&&/^https?:\/\//.test(r.u)?`<a class="rlink" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Open the recipe ↗</a>`:''}${r.p?`<img class="rimg" data-ph="${esc(r.p)}" alt="Photo of ${esc(r.n)}" loading="lazy">`:''}${r.i?`<h4>Ingredients</h4><p class="jt">${esc(r.i)}</p>`:''}${r.m?`<h4>Steps and notes</h4><p class="jt">${esc(r.m)}</p>`:''}<div class="ra"><button class="g" onclick="editR('${esc(String(r.id))}',this)">Edit</button><button class="g" onclick="tgR('${esc(String(r.id))}')">${r.s?'Move back to want to try':'Mark as made'}</button><button class="g" onclick="delR('${esc(String(r.id))}')">Delete</button></div></details>`).join(''):'<p class="empty">No recipes here yet. Add the first one on the card to the left.</p>';
  hydratePhotos($('#rl'));
+ if(/^#add=/.test(location.hash))setTimeout(checkAddLink,0);
 }
 function render2(){renderR();renderS();renderG();renderL();renderBooks();
  $('#dl').innerHTML=D.dt.length?D.dt.map((x,i)=>`<li class="${x.d?'done':''}"><label><input type="checkbox" ${x.d?'checked':''} onchange="tgD(${i})"><span class="it">${esc(x.t)}</span><span class="tag">${esc(x.c)}</span></label><button class="ed" aria-label="Edit" data-ed="dt:${i}">✎</button><button class="x" aria-label="Remove" onclick="delD(${i})">×</button></li>`).join(''):'<p class="empty">Add your first date idea.</p>';
