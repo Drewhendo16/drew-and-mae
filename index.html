@@ -1,6 +1,6 @@
 <!doctype html>
 <html data-lbl="scatter" data-lpd="dots" data-lct="fill" data-lcf="pinehoney" data-nfx="grow" data-lts="a" data-ltl="left" lang="en" data-style="eve" data-pal="emhoney" data-frame="polaroid" data-flw="d" data-hl="stackleft" data-pf="butter" data-bgp="pine"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Drew &amp; Mae</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -787,6 +787,16 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
 #bgpick{display:none!important}
 #rform{position:relative!important;padding-top:58px!important;background-position:0 0!important}
 #rform::before{top:4px!important;left:18px!important;z-index:1}
+/* phone: lock the screen (no zooming, no sliding sideways) */
+html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+html{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:700px){
+ html[data-style="eve"] nav{flex-wrap:wrap;justify-content:center!important;overflow:visible;row-gap:2px;column-gap:4px;padding:14px 10px 10px}
+ html[data-style="eve"] nav a{font-size:13px;padding:8px 9px;letter-spacing:.12em}
+ input,select,textarea{font-size:16px!important}
+}
+@media(max-width:760px){.rwrap{grid-template-columns:minmax(0,1fr)!important}.rwrap>*{min-width:0;max-width:100%}#rform{box-sizing:border-box;width:100%}}
+.ustrip{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
