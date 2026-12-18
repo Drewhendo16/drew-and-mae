@@ -766,6 +766,15 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
 #rform #rqstat:empty{display:none}
 #rform .rqor{margin:4px 0 0;text-align:center;font:italic 15px "Instrument Serif",serif;color:#8a7a55;display:flex;align-items:center;gap:10px}
 #rform .rqor::before,#rform .rqor::after{content:"";flex:1;border-top:1px dashed #b8a66f}
+/* editing a recipe card */
+#rl .redit{display:flex;flex-direction:column;gap:10px;margin-top:10px;font-family:"Courier Prime",monospace;font-size:13px}
+#rl .redit label{display:flex;flex-direction:column;gap:4px;color:#5b4a2b}
+#rl .redit .rerow{display:flex;gap:10px;flex-wrap:wrap}#rl .redit .rerow label{flex:1 1 120px}
+#rl .redit input:not([type=file]):not([type=checkbox]),#rl .redit select,#rl .redit textarea{width:100%;box-sizing:border-box;background:#fffaf0;border:1px solid #b8a66f;border-radius:3px;padding:8px 10px;font:15px/1.4 "Courier Prime",monospace;color:#2b2a26}
+#rl .redit .rechk{flex-direction:row;align-items:center;gap:8px}
+#rl .redit .ra button:first-child{background:#1f3a2a;color:#e9b949;border-color:#1f3a2a}
+#rl .redit input:not([type=file]):not([type=checkbox]),#rl .redit select{height:40px!important;min-height:0!important;max-height:40px}
+#rl .redit textarea{height:auto!important;min-height:110px!important}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -1314,10 +1323,30 @@ $('#rform').addEventListener('submit',async e=>{e.preventDefault();const n=$('#r
  let ph='';if(f){st.textContent='Adding the photo…';const b=await smallPhoto(f,1200,.8);if(!b){st.textContent='That photo couldn’t be read. Try a JPG or PNG.'}else{try{ph=await savePhoto(b)}catch(err){st.textContent='The photo couldn’t be saved, but the recipe was.'}}}
  D.r.unshift({id:Date.now(),n,k:$('#rk').value,s:+$('#rs').value,i:$('#ri').value.trim(),m:$('#rm').value.trim(),u:cleanLink($('#rlink').value),p:ph});save('r');
  ['rn','ri','rm','rlink'].forEach(i=>$('#'+i).value='');$('#rphoto').value='';if(st.textContent==='Adding the photo…')st.textContent='';btn.disabled=false;render()});
+
+/* edit a recipe card in place */
+function editR(id,btn){const r=D.r.find(x=>String(x.id)===String(id));if(!r)return;const d=btn.closest('details');if(!d)return;
+ const sel=(v,o)=>o.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('');
+ d.querySelectorAll(':scope>*:not(summary)').forEach(e=>e.remove());
+ d.insertAdjacentHTML('beforeend',`<form class="redit"><label>Name<input type="text" name="n" required value="${esc(r.n)}"></label>
+ <div class="rerow"><label>Type<select name="k">${sel(r.k,[['Cook','Cook'],['Bake','Bake']])}</select></label><label>Status<select name="s">${sel(r.s?1:0,[[0,'Want to try'],[1,'We’ve made it']])}</select></label></div>
+ <label>Ingredients, one per line<textarea name="i" rows="6">${esc(r.i||'')}</textarea></label>
+ <label>Steps or notes<textarea name="m" rows="7">${esc(r.m||'')}</textarea></label>
+ <label>Link to the recipe<input type="text" name="u" inputmode="url" autocapitalize="off" autocorrect="off" value="${esc(r.u||'')}"></label>
+ <label class="upl">${r.p?'Replace the photo':'Add a photo'}<input type="file" name="p" accept="image/*"></label>${r.p?'<label class="rechk"><input type="checkbox" name="np"> Remove the photo</label>':''}
+ <div class="ra"><button>Save changes</button><button type="button" class="g" data-cancel>Cancel</button><span class="mut" aria-live="polite"></span></div></form>`);
+ const f=d.querySelector('.redit');f.querySelector('input[name=n]').focus();
+ f.querySelector('[data-cancel]').onclick=()=>{render();const o=[...document.querySelectorAll('#rl details')].find(x=>x.dataset.id===String(id));if(o)o.open=true};
+ f.onsubmit=async e=>{e.preventDefault();const v=n=>f.elements[n].value,st=f.querySelector('.ra .mut'),b=f.querySelector('button');const n=v('n').trim();if(!n)return;b.disabled=true;
+  const file=f.elements.p.files[0];let ph=r.p||'';
+  if(file){st.textContent='Adding the photo…';const sb=await smallPhoto(file,1200,.8);if(sb){try{const np=await savePhoto(sb);if(r.p&&r.p!==np&&typeof dropPhoto==='function')dropPhoto(r.p);ph=np}catch(err){st.textContent='The photo couldn’t be saved; your other changes will be.'}}}
+  else if(f.elements.np&&f.elements.np.checked){if(r.p&&typeof dropPhoto==='function')dropPhoto(r.p);ph=''}
+  Object.assign(r,{n,k:v('k'),s:+v('s'),i:v('i').trim(),m:v('m').trim(),u:cleanLink(v('u')),p:ph});if(!r.s)r.rt=0;save('r');render();
+  const o=[...document.querySelectorAll('#rl details')].find(x=>x.dataset.id===String(id));if(o)o.open=true}}
 function renderR(){
  $('#rfl').innerHTML=[['all','Everything'],['0','Want to try'],['1','We’ve made it']].map(([f,l])=>`<button class="g ${f===rf?'on':''}" onclick="setRf('${f}')">${l}</button>`).join('');
  seedRecipes();const l=D.r.filter(r=>!r.hide&&(rf==='all'||String(r.s)===rf));
- $('#rl').innerHTML=l.length?l.map(r=>`<details class="rc"><summary><span class="rsum">${r.p?`<img class="rthumb" data-ph="${esc(r.p)}" alt="">`:''}<span>${esc(r.n)}</span></span><span class="tag">${esc(r.k)}, ${r.s?'made it':'want to try'}${r.s&&r.rt?` · <b class="rstar">${r.rt}/10</b>`:''}</span></summary>${r.s?`<div class="rrate" role="group" aria-label="Our rating out of 10"><span>Our rating</span>${Array.from({length:10},(_,k)=>`<button class="${r.rt===k+1?'on':''} ${r.rt>k?'fill':''}" aria-label="${k+1} out of 10" onclick="rateR('${esc(String(r.id))}',${k+1})">${k+1}</button>`).join('')}</div>`:''}${r.u&&/^https?:\/\//.test(r.u)?`<a class="rlink" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Open the recipe ↗</a>`:''}${r.p?`<img class="rimg" data-ph="${esc(r.p)}" alt="Photo of ${esc(r.n)}" loading="lazy">`:''}${r.i?`<h4>Ingredients</h4><p class="jt">${esc(r.i)}</p>`:''}${r.m?`<h4>Steps and notes</h4><p class="jt">${esc(r.m)}</p>`:''}<div class="ra"><button class="g" onclick="tgR('${esc(String(r.id))}')">${r.s?'Move back to want to try':'Mark as made'}</button><button class="g" onclick="delR('${esc(String(r.id))}')">Delete</button></div></details>`).join(''):'<p class="empty">No recipes here yet. Add the first one on the card to the left.</p>';
+ $('#rl').innerHTML=l.length?l.map(r=>`<details class="rc" data-id="${esc(String(r.id))}"><summary><span class="rsum">${r.p?`<img class="rthumb" data-ph="${esc(r.p)}" alt="">`:''}<span>${esc(r.n)}</span></span><span class="tag">${esc(r.k)}, ${r.s?'made it':'want to try'}${r.s&&r.rt?` · <b class="rstar">${r.rt}/10</b>`:''}</span></summary>${r.s?`<div class="rrate" role="group" aria-label="Our rating out of 10"><span>Our rating</span>${Array.from({length:10},(_,k)=>`<button class="${r.rt===k+1?'on':''} ${r.rt>k?'fill':''}" aria-label="${k+1} out of 10" onclick="rateR('${esc(String(r.id))}',${k+1})">${k+1}</button>`).join('')}</div>`:''}${r.u&&/^https?:\/\//.test(r.u)?`<a class="rlink" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Open the recipe ↗</a>`:''}${r.p?`<img class="rimg" data-ph="${esc(r.p)}" alt="Photo of ${esc(r.n)}" loading="lazy">`:''}${r.i?`<h4>Ingredients</h4><p class="jt">${esc(r.i)}</p>`:''}${r.m?`<h4>Steps and notes</h4><p class="jt">${esc(r.m)}</p>`:''}<div class="ra"><button class="g" onclick="editR('${esc(String(r.id))}',this)">Edit</button><button class="g" onclick="tgR('${esc(String(r.id))}')">${r.s?'Move back to want to try':'Mark as made'}</button><button class="g" onclick="delR('${esc(String(r.id))}')">Delete</button></div></details>`).join(''):'<p class="empty">No recipes here yet. Add the first one on the card to the left.</p>';
  hydratePhotos($('#rl'));
 }
 function render2(){renderR();renderS();renderG();renderL();renderBooks();
