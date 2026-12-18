@@ -757,6 +757,15 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
 .paper .ptag{display:inline-block;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(13px,1.6vw,16px);letter-spacing:.16em;text-transform:uppercase;background:#1f3a2a;color:#e9b949;border:1px solid #e9b949;outline:1px solid #1f3a2a;border-radius:6px;padding:10px 20px;box-shadow:0 3px 0 #10221a}
 #lists form.addcov,#lists form.addcov:hover,#lists form.addcov:focus-within{background:#ece0a9!important;opacity:1!important}
 #lists form.addcov input{background:#fffaf0!important;color:#3c2f17!important;font-family:"Courier Prime",monospace!important}
+/* paste a recipe link */
+#rform .rquick{display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
+#rform .rquick label{font:700 12px "Courier Prime",monospace;letter-spacing:.16em;text-transform:uppercase;color:#7a2232}
+#rform .rqrow{display:flex;gap:8px;flex-wrap:wrap}
+#rform .rqrow input{flex:1 1 170px;min-width:0}
+#rform .rqrow button{flex:none;background:#1f3a2a!important;color:#e9b949!important;border:1px solid #1f3a2a!important}
+#rform #rqstat:empty{display:none}
+#rform .rqor{margin:4px 0 0;text-align:center;font:italic 15px "Instrument Serif",serif;color:#8a7a55;display:flex;align-items:center;gap:10px}
+#rform .rqor::before,#rform .rqor::after{content:"";flex:1;border-top:1px dashed #b8a66f}
 /* final choices */
 :root{--tape:#c8a97ad9}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0f1f15;overflow-y:auto}
@@ -893,7 +902,7 @@ html[data-lpd="pine"] #lists .lphotos::before{top:-30px;height:30px;background:u
 <section id="recipes">
  <div class="rwrap">
  <h2 class="rhead">Recipes</h2>
- <form class="fm" id="rform"><input type="text" id="rn" placeholder="Recipe name" required><select id="rk" aria-label="Type"><option>Cook</option><option>Bake</option></select><select id="rs" aria-label="Status"><option value="0">Want to try</option><option value="1">We’ve made it</option></select><textarea id="ri" rows="3" placeholder="Ingredients, one per line"></textarea><textarea id="rm" rows="3" placeholder="Steps or notes"></textarea><input type="text" id="rlink" placeholder="Link to the recipe (optional)" inputmode="url" autocapitalize="off" autocorrect="off"><label class="upl">Photo of the recipe or the finished dish (optional)<input type="file" id="rphoto" accept="image/*"></label><button>Add recipe</button><span class="mut" id="rstat" aria-live="polite"></span></form>
+ <form class="fm" id="rform"><div class="rquick"><label for="rq">Paste a recipe link</label><div class="rqrow"><input type="url" id="rq" placeholder="A recipe site or Instagram link" inputmode="url" autocapitalize="off" autocorrect="off"><button type="button" id="rqgo">Make the card</button></div><span class="mut" id="rqstat" aria-live="polite"></span><p class="rqor">or write one out</p></div><input type="text" id="rn" placeholder="Recipe name" required><select id="rk" aria-label="Type"><option>Cook</option><option>Bake</option></select><select id="rs" aria-label="Status"><option value="0">Want to try</option><option value="1">We’ve made it</option></select><textarea id="ri" rows="3" placeholder="Ingredients, one per line"></textarea><textarea id="rm" rows="3" placeholder="Steps or notes"></textarea><input type="text" id="rlink" placeholder="Link to the recipe (optional)" inputmode="url" autocapitalize="off" autocorrect="off"><label class="upl">Photo of the recipe or the finished dish (optional)<input type="file" id="rphoto" accept="image/*"></label><button>Add recipe</button><span class="mut" id="rstat" aria-live="polite"></span></form>
  <div class="rright"><div class="pills" id="rfl"></div><div id="rl"></div></div>
  </div>
 </section>
@@ -1284,6 +1293,23 @@ async function dropPhoto(ref){try{if(ref&&ref.startsWith('p:'))await rpc('photo_
 async function smallPhoto(file,max,q){try{const bmp=await createImageBitmap(file);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',q))}catch(e){return null}}
 function hydratePhotos(root){root.querySelectorAll('img[data-ph]').forEach(async im=>{if(im.src)return;try{const u=await photoURL(im.dataset.ph);if(u)im.src=u}catch(e){}})}
 const cleanLink=v=>{v=(v||'').trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch(e){return ''}};
+
+/* paste a link, get a recipe card */
+function nameFromLink(u){try{const x=new URL(u);if(/instagram\.com$/i.test(x.hostname))return 'Recipe from Instagram';if(/tiktok\.com$/i.test(x.hostname))return 'Recipe from TikTok';const seg=x.pathname.split('/').filter(Boolean).reverse().find(s=>/[a-z]{3}/i.test(s)&&!/^(recipe|recipes|p|reel|index\.html?)$/i.test(s));if(!seg)return x.hostname.replace(/^www\./,'');const t=decodeURIComponent(seg).replace(/\.[a-z]{2,5}$/i,'').replace(/[-_+]+/g,' ').replace(/\b\d{3,}\b/g,'').trim();return t?t.charAt(0).toUpperCase()+t.slice(1):x.hostname}catch(e){return 'New recipe'}}
+function tidyName(n){n=String(n||'').replace(/^.*? on (Instagram|TikTok)\s*:\s*/i,'').replace(/^["“'\s]+|["”'\s]+$/g,'').replace(/\s*[|–—-]\s*[^|–—-]{2,40}$/,'').trim();if(n.length>70){n=n.slice(0,70).replace(/\s+\S*$/,'')+'…'}return n}
+async function fromLink(){const st=$('#rqstat'),b=$('#rqgo'),u=cleanLink($('#rq').value);if(!u){st.textContent='That doesn’t look like a link. Copy the whole address and paste it here.';return}
+ b.disabled=true;st.textContent='Reading the recipe…';let d=null;
+ try{const r=await fetch('/api/recipe?u='+encodeURIComponent(u));if(r.ok&&(r.headers.get('content-type')||'').includes('json'))d=await r.json()}catch(e){}
+ const rec={id:Date.now(),n:'',k:'Cook',s:0,i:'',m:'',u,p:''};
+ if(d&&d.ok){rec.n=tidyName(d.name);rec.k=d.bake?'Bake':'Cook';rec.i=(d.ingredients||[]).join('\n');const parts=[];const info=[d.time&&'Time: '+d.time,d.yield&&'Makes: '+d.yield].filter(Boolean).join(' · ');if(info)parts.push(info);
+  if(d.steps&&d.steps.length){let k=0;parts.push(d.steps.map(s=>/:$/.test(s)?'\n'+s:`${++k}. ${s}`).join('\n').trim())}else if(d.description)parts.push(d.description);rec.m=parts.join('\n\n');
+  if(d.image){st.textContent='Saving the photo…';try{const ir=await fetch('/api/img?u='+encodeURIComponent(d.image));if(ir.ok){const sb=await smallPhoto(await ir.blob(),1200,.8);if(sb)rec.p=await savePhoto(sb)}}catch(e){}}}
+ if(!rec.n)rec.n=nameFromLink(u);
+ D.r.unshift(rec);save('r');$('#rq').value='';b.disabled=false;if(rf==='1')rf='all';render();
+ const first=$('#rl details');if(first)first.open=true;
+ st.textContent=d&&d.found==='recipe'?`Added “${rec.n}” with its ingredients and steps.`:d&&d.ok?`Added “${rec.n}”. That site only shares a preview, so the card has what it shows plus the link.`:`Added the link as “${rec.n}”. That page wouldn’t share its recipe, so open the card to fill in the rest.`}
+$('#rqgo').addEventListener('click',fromLink);
+$('#rq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fromLink()}});
 $('#rform').addEventListener('submit',async e=>{e.preventDefault();const n=$('#rn').value.trim();if(!n)return;const btn=$('#rform button'),st=$('#rstat'),f=$('#rphoto').files[0];btn.disabled=true;
  let ph='';if(f){st.textContent='Adding the photo…';const b=await smallPhoto(f,1200,.8);if(!b){st.textContent='That photo couldn’t be read. Try a JPG or PNG.'}else{try{ph=await savePhoto(b)}catch(err){st.textContent='The photo couldn’t be saved, but the recipe was.'}}}
  D.r.unshift({id:Date.now(),n,k:$('#rk').value,s:+$('#rs').value,i:$('#ri').value.trim(),m:$('#rm').value.trim(),u:cleanLink($('#rlink').value),p:ph});save('r');
